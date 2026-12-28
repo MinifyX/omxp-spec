@@ -1,0 +1,10 @@
+# Test vectors and the reference test harness contain deliberately public
+# TEST ONLY Ed25519 seeds (derived from "omxp-test-key:<domain>#<kid>").
+[extend]
+useDefault = true
+
+[allowlist]
+description = "TEST ONLY keys of the test vectors, public example keys of the log list, and the crate name libcrux-secrets"
+paths = ['''^test-vectors/''', '''^examples/log-list\.json$''']
+regexTarget = "line"
+regexes = ['''"libcrux-secrets 0\.0\.\d+"''']

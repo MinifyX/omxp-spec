@@ -1,0 +1,6 @@
+{
+  "description": "33 nested arrays (limit 32)",
+  "expect": "too-deep",
+  "input": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+  "kind": "ijson"
+}

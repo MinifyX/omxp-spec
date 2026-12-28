@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:envelope",
+  "title": "OMXP delivery envelope (POST /deliveries)",
+  "type": "object",
+  "required": ["message", "from", "rcpt", "messageSize", "blobs"],
+  "properties": {
+    "message": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+    "from": { "$ref": "urn:omxp:schema:common#/$defs/address" },
+    "rcpt": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "urn:omxp:schema:common#/$defs/address" } },
+    "class": { "$ref": "urn:omxp:schema:common#/$defs/messageClass" },
+    "messageSize": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+    "blobs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["id", "size"],
+        "properties": {
+          "id": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+          "size": { "type": "integer", "minimum": 0 }
+        },
+        "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+        "additionalProperties": false
+      }
+    },
+    "evidence": { "type": "boolean" },
+    "sealed": { "$ref": "#/$defs/sealed" },
+    "tunnels": { "type": "array", "minItems": 1, "items": { "$ref": "urn:omxp:schema:tunnel" } }
+  },
+  "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+  "additionalProperties": false,
+  "$comment": "A sealed envelope (13-e2ee.md \u00a75.3) carries sealed and no class; any other envelope carries class.",
+  "if": { "required": ["sealed"] },
+  "then": { "not": { "required": ["class"] } },
+  "else": { "required": ["class"] },
+  "$defs": {
+    "sealed": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["hpke", "mls", "mls-welcome"] },
+        "wraps": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "urn:omxp:schema:common#/$defs/address" },
+          "additionalProperties": {
+            "type": "array", "minItems": 1, "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["kid", "enc", "ct"],
+              "properties": {
+                "kid": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+                "enc": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1494}$" },
+                "ct": { "type": "string", "pattern": "^[A-Za-z0-9_-]{64}$" }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "if": { "properties": { "kind": { "const": "hpke" } } },
+      "then": { "required": ["wraps"] },
+      "else": { "not": { "required": ["wraps"] } },
+      "additionalProperties": false
+    }
+  }
+}

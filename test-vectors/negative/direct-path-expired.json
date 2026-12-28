@@ -1,0 +1,30 @@
+{
+  "description": "Candidate list that expired 900 s before now (beyond the 300 s skew)",
+  "expect": "hop-clock-skew",
+  "from": "a.test",
+  "kind": "direct-path",
+  "list": {
+    "by": "a.test#k1",
+    "candidates": [
+      {
+        "address": "[2001:db8::25]:4433",
+        "priority": 200,
+        "type": "host"
+      },
+      {
+        "address": "203.0.113.9:50123",
+        "priority": 100,
+        "type": "reflexive"
+      }
+    ],
+    "expires": "2026-12-12T08:45:00Z",
+    "issued": "2026-12-12T08:43:20Z",
+    "omxpCandidates": 1,
+    "peer": "b.test",
+    "session": "GMk2Gry1Jq2GcgszxyRCPDTekEiUYxJFEsu0_FzsMZ8",
+    "sig": "-hha_xI7IFiN-kdUUNS90MGfS2hLxTh-E-Wbe3r4ssw5he6Ao_DI8BzaYrGAzP7ke80LHPh77_AJQn7K3o7DCg"
+  },
+  "now": 1797066000,
+  "session": "GMk2Gry1Jq2GcgszxyRCPDTekEiUYxJFEsu0_FzsMZ8",
+  "to": "b.test"
+}

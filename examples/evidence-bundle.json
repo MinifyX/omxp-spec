@@ -1,0 +1,9 @@
+{
+  "omxpEvidence": 1,
+  "message": "sha256:2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+  "signature": "s1=:BASE64:;kid=\"example.com#2025a\"",
+  "receipts": [
+    {"message":"sha256:2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae","rcpt":"bob@example.net","status":"delivered","at":"2025-11-01T17:02:11Z","by":"example.net#rcpt1","sig":"BASE64"}
+  ],
+  "timestamps": [{ "tst": "BASE64URL-RFC3161-TOKEN" }]
+}

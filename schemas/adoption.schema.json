@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:adoption",
+  "title": "OMXP public adoption document (06-smtp-bridge.md §9.3)",
+  "type": "object",
+  "required": ["omxpAdoption", "domain", "period", "stage", "volume", "inbound", "outbound", "correspondents"],
+  "$defs": {
+    "pct": { "type": "integer", "minimum": 0, "maximum": 100 }
+  },
+  "properties": {
+    "omxpAdoption": { "const": 1 },
+    "domain": { "$ref": "urn:omxp:schema:common#/$defs/domain" },
+    "period": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
+    "stage": { "$ref": "urn:omxp:schema:common#/$defs/stage" },
+    "volume": { "enum": ["1k-10k", "10k-100k", "100k-1m", ">1m"] },
+    "inbound": {
+      "type": "object",
+      "required": ["omxp", "omxp-tunnelled", "smtp-authenticated", "smtp-unauthenticated"],
+      "properties": {
+        "omxp": { "$ref": "#/$defs/pct" }, "omxp-tunnelled": { "$ref": "#/$defs/pct" },
+        "smtp-authenticated": { "$ref": "#/$defs/pct" }, "smtp-unauthenticated": { "$ref": "#/$defs/pct" }
+      },
+      "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+      "additionalProperties": false
+    },
+    "outbound": {
+      "type": "object",
+      "required": ["omxp", "smtp-tunnelled", "smtp-plain"],
+      "properties": { "omxp": { "$ref": "#/$defs/pct" }, "smtp-tunnelled": { "$ref": "#/$defs/pct" }, "smtp-plain": { "$ref": "#/$defs/pct" } },
+      "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+      "additionalProperties": false
+    },
+    "correspondents": {
+      "type": "object",
+      "required": ["omxp", "smtp"],
+      "properties": { "omxp": { "$ref": "#/$defs/pct" }, "smtp": { "$ref": "#/$defs/pct" } },
+      "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+  "additionalProperties": false
+}

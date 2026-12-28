@@ -1,0 +1,22 @@
+; TEST ONLY zone for the demo, signed by omxp-testdns. {ca-sha256} is the
+; demo CA: DANE-TA (2 0 1) for every HTTPS host.
+@ 300 IN SOA ns.example. admin.example. 1 3600 600 86400 300
+@ 300 IN NS ns.example.
+ns 300 IN A 198.51.100.53
+
+log1 300 IN A 198.51.100.11
+_443._tcp.log1 300 IN TLSA 2 0 1 {ca-sha256}
+log2 300 IN A 198.51.100.12
+_443._tcp.log2 300 IN TLSA 2 0 1 {ca-sha256}
+
+_omxp.a 300 IN SVCB 1 mx.a.example. alpn=h2
+mx.a 300 IN A 198.51.100.21
+omxp.a 300 IN A 198.51.100.21
+_443._tcp.mx.a 300 IN TLSA 2 0 1 {ca-sha256}
+_443._tcp.omxp.a 300 IN TLSA 2 0 1 {ca-sha256}
+
+_omxp.b 300 IN SVCB 1 mx.b.example. alpn=h2
+mx.b 300 IN A 198.51.100.22
+omxp.b 300 IN A 198.51.100.22
+_443._tcp.mx.b 300 IN TLSA 2 0 1 {ca-sha256}
+_443._tcp.omxp.b 300 IN TLSA 2 0 1 {ca-sha256}

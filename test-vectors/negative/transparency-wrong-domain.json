@@ -1,0 +1,32 @@
+{
+  "description": "The log1 proof includes a key-set entry for b.test with a.test's keys",
+  "document": "{\"omxp\":1,\"domain\":\"a.test\",\"endpoint\":\"https://mx.a.test/omxp/v1\",\"stage\":\"prefer\",\"maxAge\":604800,\"issued\":\"2026-12-01T00:00:00Z\",\"keys\":[{\"kid\":\"k1\",\"alg\":\"Ed25519\",\"pub\":\"hHMJl2bLVHR6uOW5VKx26kXx9guP9WYBHmLG4R-QYMw\",\"use\":[\"message\",\"hop\"]},{\"kid\":\"k2\",\"alg\":\"Ed25519\",\"pub\":\"sqgYo25g9RByeHlmZzE1LcE60Gbv0qd8Yc23ddqQHk4\",\"use\":[\"message\",\"hop\"],\"endorsement\":{\"kid\":\"k1\",\"sig\":\"xPj8T_OY6bsViUpGqU1WTWKhNbOYZ1HdI-Lvh0WclFLts_LAdJxavE9n2R67iznetEut3OX13piOEE1yM1wdCg\"}},{\"kid\":\"rcpt1\",\"alg\":\"Ed25519\",\"pub\":\"Gjf2fG_oBSEHS27gl3D6oZstKeu_OS1q1pRyBW2TTLM\",\"use\":[\"receipt\"]}],\"retired\":[{\"kid\":\"k0\",\"alg\":\"Ed25519\",\"pub\":\"QRLdIz2qAhrhQfvphb76XrxoOKbw388gLqe1ebS37-g\",\"use\":[\"message\",\"hop\"],\"validFrom\":\"2026-01-01T00:00:00Z\",\"validUntil\":\"2026-06-30T00:00:00Z\"}],\"revoked\":[{\"kid\":\"kx\",\"alg\":\"Ed25519\",\"pub\":\"lKfVvWqlJhrV2878a4YgISaMmJ46pFnUssW9LtH-Wi4\",\"use\":[\"message\",\"hop\"],\"compromisedSince\":\"2026-05-01T00:00:00Z\"}],\"delegates\":[{\"domain\":\"esp.test\",\"localParts\":[\"news\"],\"classes\":[\"bulk\"],\"expires\":\"2027-06-30T00:00:00Z\"}],\"transparency\":[{\"entry\":{\"omxp\":1,\"type\":\"key-set\",\"domain\":\"b.test\",\"issued\":\"2026-12-01T00:00:00Z\",\"keys\":[{\"kid\":\"k0\",\"alg\":\"Ed25519\",\"pub\":\"QRLdIz2qAhrhQfvphb76XrxoOKbw388gLqe1ebS37-g\",\"use\":[\"message\",\"hop\"],\"validFrom\":\"2026-01-01T00:00:00Z\",\"validUntil\":\"2026-06-30T00:00:00Z\"},{\"kid\":\"k1\",\"alg\":\"Ed25519\",\"pub\":\"hHMJl2bLVHR6uOW5VKx26kXx9guP9WYBHmLG4R-QYMw\",\"use\":[\"message\",\"hop\"]},{\"kid\":\"k2\",\"alg\":\"Ed25519\",\"pub\":\"sqgYo25g9RByeHlmZzE1LcE60Gbv0qd8Yc23ddqQHk4\",\"use\":[\"message\",\"hop\"]},{\"kid\":\"rcpt1\",\"alg\":\"Ed25519\",\"pub\":\"Gjf2fG_oBSEHS27gl3D6oZstKeu_OS1q1pRyBW2TTLM\",\"use\":[\"receipt\"]}]},\"leafIndex\":5,\"path\":[\"hIY2YeIKpvv__h-y_sH28NkTlqduY-URNcJRkDAfY0U\",\"vk-ZfOb845SRzAEVMhrieI6D13T-nQy3YVK9f4A_7-U\",\"0-TWf7yune1CSkcqB8rEmigasWzMbJtb_bA1kmjmao8\"],\"treeHead\":{\"log\":\"4Ug2nrWcfovhQIEeNduu6dyqyKgy2B7_7XiqftfNQJI\",\"treeSize\":7,\"rootHash\":\"UaVNf7I3Q6r76-2msydLMV8UAWPYVUDoGkWeAva3S-4\",\"timestamp\":\"2026-12-12T08:00:00Z\",\"sig\":\"mck3SUIyfzY1p-Gt6fG3jrXuui4Fi8X3anKmUA7JQ13W9MkjKDqwRR_jynuU5n954DKN8DlrnoeI5CNlxXZGAQ\"}},{\"entry\":{\"omxp\":1,\"type\":\"key-set\",\"domain\":\"a.test\",\"issued\":\"2026-12-01T00:00:00Z\",\"keys\":[{\"kid\":\"k0\",\"alg\":\"Ed25519\",\"pub\":\"QRLdIz2qAhrhQfvphb76XrxoOKbw388gLqe1ebS37-g\",\"use\":[\"message\",\"hop\"],\"validFrom\":\"2026-01-01T00:00:00Z\",\"validUntil\":\"2026-06-30T00:00:00Z\"},{\"kid\":\"k1\",\"alg\":\"Ed25519\",\"pub\":\"hHMJl2bLVHR6uOW5VKx26kXx9guP9WYBHmLG4R-QYMw\",\"use\":[\"message\",\"hop\"]},{\"kid\":\"k2\",\"alg\":\"Ed25519\",\"pub\":\"sqgYo25g9RByeHlmZzE1LcE60Gbv0qd8Yc23ddqQHk4\",\"use\":[\"message\",\"hop\"]},{\"kid\":\"rcpt1\",\"alg\":\"Ed25519\",\"pub\":\"Gjf2fG_oBSEHS27gl3D6oZstKeu_OS1q1pRyBW2TTLM\",\"use\":[\"receipt\"]}]},\"leafIndex\":5,\"path\":[\"EyPtNnpA8ChaHjkbVzDItT6NM163KrtqMKVFYR7hPTk\",\"FQRz5vxafXBF67SLeo794BSGBCv7VQz6AVwxgKxhnNI\",\"0aU9ukr7kGNoETsB7QR2iQM1puuItPZZYJBsBjmvwzY\"],\"treeHead\":{\"log\":\"cLQk01UukQ__yB3rvo5w7VKNcI5euo9_0MKMEnlFsPo\",\"treeSize\":7,\"rootHash\":\"3mxTOP0KvWt8MYIDqaIoq-k48am-b-z2lHdeqBxw0yY\",\"timestamp\":\"2026-12-12T08:00:00Z\",\"sig\":\"uQDYUY3nvmJlHlqBFPyCHdPbrGkkc8tNqIJWfD62n37trOSsovBkVQyC2-xFQ5JNXNAaqMbs4i9zd_guKHvVDQ\"}}],\"signatures\":[{\"kid\":\"k1\",\"sig\":\"ydeaaIi3oqP9HMXUvHXGqBWYinFJ7gsMSGea7k1OF-DRkdblmyvcTKBRevxhQYCtJy8ODXeAeQYast4JmnA9AA\"}]}",
+  "expect": "transparency-invalid",
+  "kind": "transparency",
+  "logs": {
+    "logs": [
+      {
+        "alg": "Ed25519",
+        "key": "AFXyyROOEvkOJv8YCih31SiRlkNmhqhP9wCDGoxgd4E",
+        "operator": "Log Operator One",
+        "state": "usable",
+        "url": "https://log1.test/omxp-log/v1"
+      },
+      {
+        "alg": "Ed25519",
+        "key": "GPM2KglxrfUwGte67SCEj10tWW22pkV4F9Dk3ZzmJv4",
+        "operator": "Log Operator Two",
+        "state": "usable",
+        "url": "https://log2.test/omxp-log/v1"
+      },
+      {
+        "alg": "Ed25519",
+        "key": "wpkeQf3GZ5JbR62_sHIF1MFNtObDDOPdG0FKlL6k9YY",
+        "operator": "Log Operator One",
+        "state": "usable",
+        "url": "https://log3.test/omxp-log/v1"
+      }
+    ]
+  },
+  "now": 1797066000
+}

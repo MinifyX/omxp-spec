@@ -1,0 +1,15 @@
+{
+  "alphaHex": "4f4d58502f3120757365722d6b65797300626f6240622e746573740031",
+  "betaHex": "2464dc7db237a4aa5d36150736e76d1a25a7cb989f34617d19b001de5568a960cd506fa7b99e9e2833c8a7946024fa8f50505e57857ceff9b5a7aebfd240451c",
+  "entry": {
+    "domain": "b.test",
+    "issued": "2026-12-12T08:00:00Z",
+    "label": "JGTcfbI3pKpdNhUHNudtGiWny5ifNGF9GbAB3lVoqWA",
+    "omxp": 1,
+    "record": "sha256:6827d34d430ce340dfbe352c1a42f867f84610f2f8900d991828cd320f4aec64",
+    "type": "user-keys",
+    "vrfKid": "vrf1"
+  },
+  "label": "JGTcfbI3pKpdNhUHNudtGiWny5ifNGF9GbAB3lVoqWA",
+  "pi": "lHqvw8HP23sB62eUfp7BmHtkoLTMuOi5cIqrHYx057H4hVtSikGVx0PoKZp8d1XKYN_C786Y-R2knzScf2sPzDjNvmnIKArJvsovxZU-fwM"
+}

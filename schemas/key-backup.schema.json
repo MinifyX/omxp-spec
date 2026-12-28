@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:key-backup",
+  "title": "OMXP key backup under the recovery key (13-e2ee.md §9.2)",
+  "type": "object",
+  "required": ["omxp", "type", "address", "epoch", "version", "updated", "salt", "aead", "nonce", "ct"],
+  "properties": {
+    "omxp": { "const": 1 },
+    "type": { "const": "key-backup" },
+    "address": { "$ref": "urn:omxp:schema:common#/$defs/address" },
+    "epoch": { "$ref": "urn:omxp:schema:common#/$defs/epoch" },
+    "version": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "updated": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+    "salt": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+    "aead": { "const": "AES-256-GCM" },
+    "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16}$" },
+    "ct": { "$ref": "urn:omxp:schema:common#/$defs/b64url" }
+  },
+  "additionalProperties": false
+}

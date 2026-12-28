@@ -1,0 +1,1 @@
+{"domain":"c.test","endpoint":"https://mx.c.test/omxp/v1","issued":"2026-12-01T00:00:00Z","keys":[{"alg":"Ed25519","kid":"k1","pub":"ZzKWf8pSBCVXdTAonGntj8bcZ93U0VmjUdBYjcYh_QM","use":["message","hop"]}],"maxAge":604800,"omxp":1,"stage":"coexist"}

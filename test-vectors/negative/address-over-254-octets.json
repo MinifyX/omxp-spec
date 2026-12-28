@@ -1,0 +1,6 @@
+{
+  "description": "223 code points but 255 UTF-8 octets (local-part 32 x U+00E9)",
+  "expect": "invalid-address",
+  "input": "éééééééééééééééééééééééééééééééé@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.test",
+  "kind": "address"
+}

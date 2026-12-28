@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:archive-record",
+  "title": "OMXP archive / journal record (09-organizations.md §5)",
+  "type": "object",
+  "required": ["omxpArchive", "direction", "message", "receipts", "policies", "archivedAt"],
+  "properties": {
+    "omxpArchive": { "const": 1 },
+    "direction": { "enum": ["in", "out", "internal"] },
+    "provenance": { "$ref": "urn:omxp:schema:common#/$defs/provenance" },
+    "smtpAuth": { "$ref": "urn:omxp:schema:common#/$defs/smtpAuth" },
+    "tunnel": { "$ref": "urn:omxp:schema:tunnel" },
+    "message": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+    "signature": { "type": "string" },
+    "inner": {
+      "$comment": "13-e2ee.md \u00a710.5: decrypted inner message of a sealed message (server mode); its bytes are a blob.",
+      "type": "object",
+      "required": ["message", "signature"],
+      "properties": {
+        "message": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+        "signature": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "envelope": { "$ref": "urn:omxp:schema:envelope" },
+    "smtpEnvelope": {
+      "type": "object",
+      "required": ["mailFrom", "rcptTo", "size"],
+      "properties": {
+        "mailFrom": { "type": "string", "maxLength": 256 },
+        "rcptTo": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "maxLength": 256 } },
+        "size": { "type": "integer", "minimum": 0 },
+        "heloHost": { "type": "string", "maxLength": 255 }
+      },
+      "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+      "additionalProperties": false
+    },
+    "hop": {
+      "type": "object",
+      "required": ["method", "targetUri", "signatureInput", "signature", "body"],
+      "properties": {
+        "method": { "const": "POST" },
+        "targetUri": { "$ref": "urn:omxp:schema:common#/$defs/httpsUrl" },
+        "signatureInput": { "type": "string", "minLength": 1 },
+        "signature": { "type": "string", "minLength": 1 },
+        "body": { "$ref": "urn:omxp:schema:common#/$defs/hash" }
+      },
+      "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+      "additionalProperties": false
+    },
+    "receipts": { "type": "array", "items": { "$ref": "urn:omxp:schema:receipt" } },
+    "policies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["domain", "fetchedAt", "document"],
+        "properties": {
+          "domain": { "$ref": "urn:omxp:schema:common#/$defs/domain" },
+          "fetchedAt": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+          "document": { "$ref": "urn:omxp:schema:common#/$defs/hash" }
+        },
+        "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+        "additionalProperties": false
+      }
+    },
+    "disposition": { "enum": ["inbox", "requests", "discarded", "rejected"] },
+    "archivedAt": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+    "tst": { "$ref": "urn:omxp:schema:common#/$defs/b64url" }
+  },
+  "allOf": [
+    { "if": { "properties": { "direction": { "const": "in" } } }, "then": { "required": ["provenance"] } },
+    { "if": { "required": ["provenance"], "properties": { "provenance": { "enum": ["smtp-authenticated", "smtp-unauthenticated"] } } },
+      "then": { "required": ["smtpAuth", "smtpEnvelope"], "not": { "anyOf": [{ "required": ["hop"] }, { "required": ["tunnel"] }, { "required": ["envelope"] }] } },
+      "else": { "required": ["signature"] } },
+    { "if": { "required": ["provenance"], "properties": { "provenance": { "const": "omxp-tunnelled" } } },
+      "then": { "required": ["tunnel", "smtpEnvelope"], "not": { "anyOf": [{ "required": ["hop"] }, { "required": ["envelope"] }] } } },
+    { "if": { "required": ["provenance"], "properties": { "provenance": { "const": "omxp" } } },
+      "then": { "required": ["envelope"] } },
+    { "anyOf": [{ "required": ["envelope"] }, { "required": ["smtpEnvelope"] }] }
+  ],
+  "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+  "additionalProperties": false
+}

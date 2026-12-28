@@ -1,0 +1,19 @@
+{
+  "description": "pq.test lists pq-sig as critical; hop request carries only the Ed25519 signature",
+  "expect": "missing-signature",
+  "kind": "hop",
+  "now": 1797066000,
+  "request": {
+    "body": "{\"message\":\"sha256:fbdabb25d721d2e0ca229baf8b09064bbfbf74e721f5ea0dd6c08610c7e551ba\",\"from\":\"alice@pq.test\",\"rcpt\":[\"bob@b.test\"],\"class\":\"personal\",\"messageSize\":512,\"blobs\":[{\"id\":\"sha256:bfa4b88b42a1e3b6c9f89455efcb66aac7f1d00517b926a2a95fc7dbd55dbe3c\",\"size\":14}]}",
+    "headers": {
+      "content-digest": "sha-256=:uLTb5xv8xXWQL+huHEoLsYTzHXs7c1HVsW3DIh2VzFA=:",
+      "content-type": "application/json",
+      "idempotency-key": "\"k7Hq2xL0\"",
+      "signature": "sig1=:4B0EQWeLL8Pv0Ulgz0BepyCceAei2cxSkTYjuXZ18/BV8LiRxTsEwjm8btGQ4M8jqu7/RCt5pV1N5QReMH+1AA==:",
+      "signature-input": "sig1=(\"@method\" \"@target-uri\" \"content-type\" \"content-digest\" \"idempotency-key\");created=1797066000;keyid=\"pq.test#k1\";nonce=\"bm9uY2UtMDAwMDAx\";alg=\"ed25519\";tag=\"omxp-hop\""
+    },
+    "method": "POST",
+    "signatureBase": "\"@method\": POST\n\"@target-uri\": https://mx.b.test/omxp/v1/deliveries\n\"content-type\": application/json\n\"content-digest\": sha-256=:uLTb5xv8xXWQL+huHEoLsYTzHXs7c1HVsW3DIh2VzFA=:\n\"idempotency-key\": \"k7Hq2xL0\"\n\"@signature-params\": (\"@method\" \"@target-uri\" \"content-type\" \"content-digest\" \"idempotency-key\");created=1797066000;keyid=\"pq.test#k1\";nonce=\"bm9uY2UtMDAwMDAx\";alg=\"ed25519\";tag=\"omxp-hop\"",
+    "targetUri": "https://mx.b.test/omxp/v1/deliveries"
+  }
+}

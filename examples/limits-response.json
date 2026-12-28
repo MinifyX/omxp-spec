@@ -1,0 +1,1 @@
+{"validUntil":"2026-11-01T18:00:00Z","recipients":{"bob@example.net":{"relationship":"known","maxMessageSize":52428800,"maxBlobSize":26214400},"carol@example.net":{"relationship":"unknown","maxMessageSize":1048576,"maxBlobSize":1048576}}}

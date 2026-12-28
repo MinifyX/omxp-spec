@@ -1,0 +1,27 @@
+{
+  "answers": [],
+  "consents": [],
+  "description": "bob agreed in R1; dave, who never agreed, asks without an on (a new round): no mutual answer, one-way only",
+  "expect": {
+    "answers": [],
+    "audience": [
+      [
+        "alice@a.test"
+      ],
+      [
+        "alice@a.test"
+      ],
+      []
+    ],
+    "consents": []
+  },
+  "joins": [
+    0
+  ],
+  "me": "bob@b.test",
+  "messages": [
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\"},\"to\":[{\"address\":\"bob@b.test\"}],\"cc\":[{\"address\":\"carol@b.test\"},{\"address\":\"dave@a.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T09:00:00Z\",\"nonce\":\"Mutua1N0nce00001\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readReceipt\":\"requested\"}",
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\"},\"to\":[{\"address\":\"bob@b.test\"}],\"cc\":[{\"address\":\"carol@b.test\"},{\"address\":\"dave@a.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T09:10:00Z\",\"nonce\":\"Mutua1N0nce00002\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readConsents\":[{\"by\":\"a.test#rcpt1\",\"participant\":\"alice@a.test\",\"round\":\"sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8\",\"sig\":\"nAZun79Ucc7ZCRM3plxktpcC3a6TybJmfaarQE_kFBgB3wsMGHarO6Pebs2KXcioGY0Dq503JxIAc7MWGDvHDw\",\"state\":\"on\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\"}]}",
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"dave@a.test\"},\"to\":[{\"address\":\"alice@a.test\"}],\"cc\":[{\"address\":\"bob@b.test\"},{\"address\":\"carol@b.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T09:20:00Z\",\"nonce\":\"Mutua1N0nce00007\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readReceipt\":\"requested\"}"
+  ]
+}

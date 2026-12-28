@@ -1,0 +1,1 @@
+{"omxp":1,"domain":"c.test","endpoint":"https://mx.c.test/omxp/v1","stage":"coexist","maxAge":604800,"issued":"2026-12-01T00:00:00Z","keys":[{"kid":"k1","alg":"Ed25519","pub":"ZzKWf8pSBCVXdTAonGntj8bcZ93U0VmjUdBYjcYh_QM","use":["message","hop"]}],"signatures":[{"kid":"k1","sig":"2SVvFKd5acBpCXC5aWqXX6zuRqmLl1Y3YCKszUQEqRHeZBn2HgOpcGcKodR9GcIJ2Ldgk3fj6FdAJwVdftcqAw"}]}

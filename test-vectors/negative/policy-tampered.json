@@ -1,0 +1,7 @@
+{
+  "description": "Stage lowered after signing",
+  "document": "{\"delegates\":[{\"classes\":[\"bulk\"],\"domain\":\"esp.test\",\"expires\":\"2027-06-30T00:00:00Z\",\"localParts\":[\"news\"]}],\"domain\":\"a.test\",\"endpoint\":\"https://mx.a.test/omxp/v1\",\"issued\":\"2026-12-01T00:00:00Z\",\"keys\":[{\"alg\":\"Ed25519\",\"kid\":\"k1\",\"pub\":\"hHMJl2bLVHR6uOW5VKx26kXx9guP9WYBHmLG4R-QYMw\",\"use\":[\"message\",\"hop\"]},{\"alg\":\"Ed25519\",\"endorsement\":{\"kid\":\"k1\",\"sig\":\"xPj8T_OY6bsViUpGqU1WTWKhNbOYZ1HdI-Lvh0WclFLts_LAdJxavE9n2R67iznetEut3OX13piOEE1yM1wdCg\"},\"kid\":\"k2\",\"pub\":\"sqgYo25g9RByeHlmZzE1LcE60Gbv0qd8Yc23ddqQHk4\",\"use\":[\"message\",\"hop\"]},{\"alg\":\"Ed25519\",\"kid\":\"rcpt1\",\"pub\":\"Gjf2fG_oBSEHS27gl3D6oZstKeu_OS1q1pRyBW2TTLM\",\"use\":[\"receipt\"]}],\"maxAge\":604800,\"omxp\":1,\"retired\":[{\"alg\":\"Ed25519\",\"kid\":\"k0\",\"pub\":\"QRLdIz2qAhrhQfvphb76XrxoOKbw388gLqe1ebS37-g\",\"use\":[\"message\",\"hop\"],\"validFrom\":\"2026-01-01T00:00:00Z\",\"validUntil\":\"2026-06-30T00:00:00Z\"}],\"revoked\":[{\"alg\":\"Ed25519\",\"compromisedSince\":\"2026-05-01T00:00:00Z\",\"kid\":\"kx\",\"pub\":\"lKfVvWqlJhrV2878a4YgISaMmJ46pFnUssW9LtH-Wi4\",\"use\":[\"message\",\"hop\"]}],\"signatures\":[{\"kid\":\"k1\",\"sig\":\"6Ne7y_k9-4gxxN2NBc5hIQ5V386S1mv9bsNVm-DU94XAHDR0fTKZgg_LDylgVTVMoBJwkwzkipFcFvaXrxyRBQ\"}],\"stage\":\"none\"}",
+  "domain": "a.test",
+  "expect": "policy-invalid",
+  "kind": "policy"
+}

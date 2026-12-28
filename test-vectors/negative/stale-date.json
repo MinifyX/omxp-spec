@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-04T09:00:00Z",
+  "description": "Message date 8 days before now",
+  "expect": "stale",
+  "kind": "freshness",
+  "now": 1797066000
+}

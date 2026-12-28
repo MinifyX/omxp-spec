@@ -1,0 +1,87 @@
+# OMXP demo (TEST ONLY): a DNSSEC-signed test zone, two transparency logs
+# and two domain servers in an internal network. See README.md.
+name: omxp-demo
+
+x-image: &image
+  image: omxp-demo
+  pull_policy: never
+  init: true
+  networks: [omxp]
+
+x-checks: &checks
+  interval: 2s
+  retries: 30
+
+services:
+  init:
+    <<: *image
+    build:
+      context: ..
+      dockerfile: demo/Dockerfile
+    networks: []
+    network_mode: none
+    command: >
+      omxp-testdns certs /certs
+      a:mx.a.example,omxp.a.example b:mx.b.example,omxp.b.example
+      log1:log1.example log2:log2.example
+    volumes: [certs:/certs]
+
+  dns:
+    <<: *image
+    command: >
+      omxp-testdns serve --zone /demo/zone.txt --origin example.
+      --key /data/zone.key --anchor /certs/anchor.txt --ca /certs/ca.pem
+    volumes: [certs:/certs, dns:/data, ./zone.txt:/demo/zone.txt:ro]
+    networks: { omxp: { ipv4_address: 198.51.100.53 } }
+    depends_on: { init: { condition: service_completed_successfully } }
+    healthcheck: { test: [CMD, test, -s, /certs/anchor.txt], <<: *checks }
+
+  log1: &log
+    <<: *image
+    command: >
+      omxp-log --dir /data --url https://log1.example/omxp-log/v1
+      --cert /certs/log1.pem --key /certs/log1.key --listen 0.0.0.0:443
+      --interval 10 --operator "Log One" --info /loginfo/log1.json
+      --dns 198.51.100.53:53 --trust-anchor /certs/anchor.txt
+      --test-ca /certs/ca.pem --allow-ip 198.51.100.21 --allow-ip 198.51.100.22
+    volumes: [certs:/certs:ro, log1:/data, loginfo:/loginfo]
+    networks: { omxp: { ipv4_address: 198.51.100.11 } }
+    depends_on: { dns: { condition: service_healthy } }
+    healthcheck: { test: [CMD, test, -s, /loginfo/log1.json], <<: *checks }
+
+  log2:
+    <<: *log
+    command: >
+      omxp-log --dir /data --url https://log2.example/omxp-log/v1
+      --cert /certs/log2.pem --key /certs/log2.key --listen 0.0.0.0:443
+      --interval 10 --operator "Log Two" --info /loginfo/log2.json
+      --dns 198.51.100.53:53 --trust-anchor /certs/anchor.txt
+      --test-ca /certs/ca.pem --allow-ip 198.51.100.21 --allow-ip 198.51.100.22
+    volumes: [certs:/certs:ro, log2:/data, loginfo:/loginfo]
+    networks: { omxp: { ipv4_address: 198.51.100.12 } }
+    healthcheck: { test: [CMD, test, -s, /loginfo/log2.json], <<: *checks }
+
+  a: &server
+    <<: *image
+    command: omxp-server
+    environment: { OMXP_CONFIG: /demo/a.toml }
+    volumes:
+      [certs:/certs:ro, a-data:/data, loginfo:/loginfo:ro, ./a.toml:/demo/a.toml:ro]
+    networks: { omxp: { ipv4_address: 198.51.100.21 } }
+    depends_on:
+      log1: { condition: service_healthy }
+      log2: { condition: service_healthy }
+
+  b:
+    <<: *server
+    environment: { OMXP_CONFIG: /demo/b.toml }
+    volumes:
+      [certs:/certs:ro, b-data:/data, loginfo:/loginfo:ro, ./b.toml:/demo/b.toml:ro]
+    networks: { omxp: { ipv4_address: 198.51.100.22 } }
+
+networks:
+  omxp:
+    internal: true
+    ipam: { config: [{ subnet: 198.51.100.0/24 }] }
+
+volumes: { certs: {}, dns: {}, log1: {}, log2: {}, loginfo: {}, a-data: {}, b-data: {} }

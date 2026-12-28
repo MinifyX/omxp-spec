@@ -1,0 +1,13 @@
+{
+  "body": "{\"message\":\"sha256:aff93bf278dd98a46a5e3da68b740d916ca5e2b8361de291722b2b6b64d1042b\",\"from\":\"alice@a.test\",\"rcpt\":[\"bob@b.test\"],\"class\":\"personal\",\"messageSize\":511,\"blobs\":[{\"id\":\"sha256:bfa4b88b42a1e3b6c9f89455efcb66aac7f1d00517b926a2a95fc7dbd55dbe3c\",\"size\":14}]}",
+  "headers": {
+    "content-digest": "sha-256=:nAJRN1J+ftaH/iyjan8KPbJNXT4s5h/jcHN1F6zt3Rs=:",
+    "content-type": "application/json",
+    "idempotency-key": "\"k7Hq2xL0\"",
+    "signature": "sig1=:0vvVFzNJeAWBSxs6e4laQx5N5vSinYoKGlBr3S4dbXdbNh83ISYiE3aRnhWEOpdS9fwmwYU7CkyocN0m6wcmBQ==:",
+    "signature-input": "sig1=(\"@method\" \"@target-uri\" \"content-type\" \"content-digest\" \"idempotency-key\");created=1797066000;keyid=\"a.test#k1\";nonce=\"bm9uY2UtMDAwMDAx\";alg=\"ed25519\";tag=\"omxp-hop\""
+  },
+  "method": "POST",
+  "signatureBase": "\"@method\": POST\n\"@target-uri\": https://mx.b.test/omxp/v1/deliveries\n\"content-type\": application/json\n\"content-digest\": sha-256=:nAJRN1J+ftaH/iyjan8KPbJNXT4s5h/jcHN1F6zt3Rs=:\n\"idempotency-key\": \"k7Hq2xL0\"\n\"@signature-params\": (\"@method\" \"@target-uri\" \"content-type\" \"content-digest\" \"idempotency-key\");created=1797066000;keyid=\"a.test#k1\";nonce=\"bm9uY2UtMDAwMDAx\";alg=\"ed25519\";tag=\"omxp-hop\"",
+  "targetUri": "https://mx.b.test/omxp/v1/deliveries"
+}

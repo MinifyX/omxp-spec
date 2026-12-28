@@ -1,0 +1,25 @@
+{
+  "blobs": {
+    "sha256:01dec21adb1aeb28a5b792db12ee88f2ac43ec03054fd182d7db63a0b795d81f": "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"bob@b.test\"},\"to\":[{\"address\":\"carol@c.test\"}],\"subject\":\"Fwd: Holiday photos\",\"date\":\"2026-12-12T08:59:30Z\",\"nonce\":\"Fw4rdN0nce000001\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"See below.\"}],\"forwarded\":{\"kind\":\"omxp\",\"original\":\"sha256:465375709b1f78bc8adf54e3be4af1e9dcf9cb11d698bc08349e9be4d23b6c16\",\"signature\":\"s1=:xu+tvnUSsXQQ1HjA2UTGYT3B/d/ibjDQkINI/2ud8O6RV1wkR6uMO/Vk4tVlXbkbKGlSYTs+8c+u3iKEa/XxCQ==:;kid=\\\"a.test#k1\\\"\",\"chain\":[\"sha256:465375709b1f78bc8adf54e3be4af1e9dcf9cb11d698bc08349e9be4d23b6c16\"]}}",
+    "sha256:465375709b1f78bc8adf54e3be4af1e9dcf9cb11d698bc08349e9be4d23b6c16": "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\",\"name\":\"Alice\"},\"to\":[{\"address\":\"bob@b.test\",\"name\":\"Bob\"}],\"subject\":\"Holidaz photos\",\"date\":\"2026-12-12T08:59:00Z\",\"nonce\":\"kq3Zr4lW0x8VtM2a\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Hi Bob, notes attached.\",\"lang\":\"en\"}],\"attachments\":[{\"blob\":\"sha256:bfa4b88b42a1e3b6c9f89455efcb66aac7f1d00517b926a2a95fc7dbd55dbe3c\",\"size\":14,\"type\":\"text/plain\",\"name\":\"notes.txt\",\"disposition\":\"attachment\"}]}",
+    "sha256:aff93bf278dd98a46a5e3da68b740d916ca5e2b8361de291722b2b6b64d1042b": "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\",\"name\":\"Alice\"},\"to\":[{\"address\":\"bob@b.test\",\"name\":\"Bob\"}],\"subject\":\"Holiday photos\",\"date\":\"2026-12-12T08:59:00Z\",\"nonce\":\"kq3Zr4lW0x8VtM2a\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Hi Bob, notes attached.\",\"lang\":\"en\"}],\"attachments\":[{\"blob\":\"sha256:bfa4b88b42a1e3b6c9f89455efcb66aac7f1d00517b926a2a95fc7dbd55dbe3c\",\"size\":14,\"type\":\"text/plain\",\"name\":\"notes.txt\",\"disposition\":\"attachment\"}]}",
+    "sha256:bfa4b88b42a1e3b6c9f89455efcb66aac7f1d00517b926a2a95fc7dbd55dbe3c": "Notes for Bob\n"
+  },
+  "description": "b.test forwards an altered copy of a.test's message with a.test's signature",
+  "expect": [
+    {
+      "from": "bob@b.test",
+      "id": "sha256:01dec21adb1aeb28a5b792db12ee88f2ac43ec03054fd182d7db63a0b795d81f",
+      "logConfirmed": true,
+      "result": "omxp"
+    },
+    {
+      "from": "alice@a.test",
+      "id": "sha256:465375709b1f78bc8adf54e3be4af1e9dcf9cb11d698bc08349e9be4d23b6c16",
+      "logConfirmed": false,
+      "result": "bad-signature"
+    }
+  ],
+  "message": "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"carol@c.test\"},\"to\":[{\"address\":\"dave@c.test\"}],\"subject\":\"Fwd: Holiday photos\",\"date\":\"2026-12-12T08:59:30Z\",\"nonce\":\"Fw4rdN0nce000001\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"See below.\"}],\"forwarded\":{\"kind\":\"omxp\",\"original\":\"sha256:01dec21adb1aeb28a5b792db12ee88f2ac43ec03054fd182d7db63a0b795d81f\",\"signature\":\"s1=:9l+xqbR3ougeBwdRHulBr+E+dTnQOgJElrwtbPVCGzTZZZt+jOUrKnxaGrQJiFfoTcOXDrxDgwSp+M899kbQAQ==:;kid=\\\"b.test#k1\\\"\",\"chain\":[\"sha256:465375709b1f78bc8adf54e3be4af1e9dcf9cb11d698bc08349e9be4d23b6c16\",\"sha256:01dec21adb1aeb28a5b792db12ee88f2ac43ec03054fd182d7db63a0b795d81f\"]}}",
+  "signature": "s1=:FsxkV1R6TBf4m8XnTTHl/WsWSBRGMwoHRIjLTjHF9uOz1Q98nH5p86+fbhafS7Q0Iwyn8VZVK4cBGiYK35cPCw==:;kid=\"c.test#k1\""
+}

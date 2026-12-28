@@ -1,0 +1,57 @@
+From: "Alice" <alice@a.test>
+To: "Bob" <bob@b.test>
+Subject: Holiday photos
+Date: Sat, 12 Dec 2026 08:59:00 +0000
+Message-ID: <aff93bf278dd98a46a5e3da68b740d916ca5e2b8361de291722b2b6b64d1042b@omxp.invalid>
+OMXP-Message-ID: sha256:aff93bf278dd98a46a5e3da68b740d916ca5e2b8361de291722b2b6b64d1042b
+OMXP-Class: personal
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_omxp_1_aff93bf278dd98a4"
+
+--=_omxp_1_aff93bf278dd98a4
+Content-Type: multipart/alternative; boundary="=_omxp_2_aff93bf278dd98a4"
+
+--=_omxp_2_aff93bf278dd98a4
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+SGkgQm9iLCBub3RlcyBhdHRhY2hlZC4=
+--=_omxp_2_aff93bf278dd98a4--
+--=_omxp_1_aff93bf278dd98a4
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-ID: <bfa4b88b42a1e3b6c9f89455efcb66aac7f1d00517b926a2a95fc7dbd55dbe3c@blob.omxp.invalid>
+Content-Disposition: attachment; filename="notes.txt"
+
+Tm90ZXMgZm9yIEJvYgo=
+--=_omxp_1_aff93bf278dd98a4
+Content-Type: multipart/related; type="application/omxp-tunnel+json"; boundary="=_omxp_3_aff93bf278dd98a4"
+
+--=_omxp_3_aff93bf278dd98a4
+Content-Type: application/omxp-tunnel+json
+Content-Transfer-Encoding: base64
+Content-Disposition: inline; filename="omxp-signature.json"
+
+eyJvbXhwVHVubmVsIjoxLCJtZXNzYWdlIjoic2hhMjU2OmFmZjkzYmYyNzhkZDk4YTQ2YTVlM2Rh
+NjhiNzQwZDkxNmNhNWUyYjgzNjFkZTI5MTcyMmIyYjZiNjRkMTA0MmIiLCJzaWduYXR1cmUiOiJz
+MT06eHUrdHZuVVNzWFFRMUhqQTJVVEdZVDNCL2QvaWJqRFFrSU5JLzJ1ZDhPNlJWMXdrUjZ1TU8v
+Vms0dFZsWGJrYktHbFNZVHMrOGMrdTNpS0VhL1h4Q1E9PTo7a2lkPVwiYS50ZXN0I2sxXCIiLCJm
+cm9tIjoiYWxpY2VAYS50ZXN0IiwicmNwdCI6WyJib2JAYi50ZXN0Il0sImNsYXNzIjoicGVyc29u
+YWwiLCJjcmVhdGVkIjoiMjAyNi0xMi0xMlQwOTowMDowMFoiLCJieSI6ImEudGVzdCNrMSIsInNp
+ZyI6Iml3WEUzMkgza3VqelFqRzhSc1plaUEtREgzV2hIRFA0anV4SS1vRF9YWlN1dWh3RWVJRlds
+TGpWUDhKNEJ1OGhoLU5vQzlZeU1wWGRjWUZ0Z2s4ZkJ3In0=
+--=_omxp_3_aff93bf278dd98a4
+Content-Type: application/omxp-message+json
+Content-Transfer-Encoding: base64
+
+eyJvbXhwIjoxLCJjbGFzcyI6InBlcnNvbmFsIiwiZnJvbSI6eyJhZGRyZXNzIjoiYWxpY2VAYS50
+ZXN0IiwibmFtZSI6IkFsaWNlIn0sInRvIjpbeyJhZGRyZXNzIjoiYm9iQGIudGVzdCIsIm5hbWUi
+OiJCb2IifV0sInN1YmplY3QiOiJIb2xpZGF5IHBob3RvcyIsImRhdGUiOiIyMDI2LTEyLTEyVDA4
+OjU5OjAwWiIsIm5vbmNlIjoia3EzWnI0bFcweDhWdE0yYSIsInRocmVhZCI6InRfMDE5M2YyYTQt
+NmMxZS03YjUyLTlhNGQtOGYxZTJjM2I0YTVkIiwiYm9keSI6W3sidHlwZSI6InRleHQvcGxhaW4i
+LCJjb250ZW50IjoiSGkgQm9iLCBub3RlcyBhdHRhY2hlZC4iLCJsYW5nIjoiZW4ifV0sImF0dGFj
+aG1lbnRzIjpbeyJibG9iIjoic2hhMjU2OmJmYTRiODhiNDJhMWUzYjZjOWY4OTQ1NWVmY2I2NmFh
+YzdmMWQwMDUxN2I5MjZhMmE5NWZjN2RiZDU1ZGJlM2MiLCJzaXplIjoxNCwidHlwZSI6InRleHQv
+cGxhaW4iLCJuYW1lIjoibm90ZXMudHh0IiwiZGlzcG9zaXRpb24iOiJhdHRhY2htZW50In1dfQ==
+--=_omxp_3_aff93bf278dd98a4--
+--=_omxp_1_aff93bf278dd98a4--

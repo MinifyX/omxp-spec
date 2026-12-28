@@ -1,0 +1,25 @@
+{
+  "logs": [
+    {
+      "alg": "Ed25519",
+      "key": "AFXyyROOEvkOJv8YCih31SiRlkNmhqhP9wCDGoxgd4E",
+      "operator": "Log Operator One",
+      "state": "usable",
+      "url": "https://log1.test/omxp-log/v1"
+    },
+    {
+      "alg": "Ed25519",
+      "key": "GPM2KglxrfUwGte67SCEj10tWW22pkV4F9Dk3ZzmJv4",
+      "operator": "Log Operator Two",
+      "state": "usable",
+      "url": "https://log2.test/omxp-log/v1"
+    },
+    {
+      "alg": "Ed25519",
+      "key": "wpkeQf3GZ5JbR62_sHIF1MFNtObDDOPdG0FKlL6k9YY",
+      "operator": "Log Operator One",
+      "state": "usable",
+      "url": "https://log3.test/omxp-log/v1"
+    }
+  ]
+}

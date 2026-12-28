@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:transparency",
+  "title": "OMXP log list (12 §6); $defs hold key-set entries, tree heads and log proofs (12 §3, §4)",
+  "type": "object",
+  "required": ["logs"],
+  "properties": {
+    "updated": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+    "logs": { "type": "array", "items": { "$ref": "#/$defs/log" } }
+  },
+  "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+  "additionalProperties": false,
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+    "log": {
+      "type": "object",
+      "required": ["operator", "url", "alg", "key", "state"],
+      "properties": {
+        "operator": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "alg": { "const": "Ed25519" },
+        "key": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+        "state": { "enum": ["usable", "readonly", "retired"] }
+      },
+      "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+      "additionalProperties": false
+    },
+    "loggedKey": {
+      "type": "object",
+      "required": ["kid", "alg", "pub", "use"],
+      "properties": {
+        "kid": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+        "alg": { "enum": ["Ed25519", "ML-DSA-65"] },
+        "pub": { "$ref": "urn:omxp:schema:common#/$defs/b64url" },
+        "use": { "type": "array", "items": { "enum": ["message", "hop", "receipt", "vrf"] }, "minItems": 1, "uniqueItems": true },
+        "validFrom": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+        "validUntil": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" }
+      },
+      "not": { "required": ["use"], "properties": { "use": { "contains": { "const": "vrf" }, "minItems": 2 } } },
+      "dependentRequired": { "validFrom": ["validUntil"], "validUntil": ["validFrom"] },
+      "additionalProperties": false
+    },
+    "keySet": {
+      "type": "object",
+      "required": ["omxp", "type", "domain", "issued", "keys"],
+      "properties": {
+        "omxp": { "const": 1 },
+        "type": { "const": "key-set" },
+        "domain": { "$ref": "urn:omxp:schema:common#/$defs/domain" },
+        "issued": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+        "keys": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/loggedKey" } }
+      },
+      "additionalProperties": false
+    },
+    "treeHead": {
+      "type": "object",
+      "required": ["log", "treeSize", "rootHash", "timestamp", "sig"],
+      "properties": {
+        "log": { "$ref": "#/$defs/hash" },
+        "treeSize": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "rootHash": { "$ref": "#/$defs/hash" },
+        "timestamp": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+        "sig": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      },
+      "additionalProperties": false
+    },
+    "logProof": {
+      "type": "object",
+      "required": ["entry", "leafIndex", "path", "treeHead"],
+      "properties": {
+        "entry": { "$ref": "#/$defs/keySet" },
+        "leafIndex": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "path": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/hash" } },
+        "treeHead": { "$ref": "#/$defs/treeHead" }
+      },
+      "additionalProperties": false
+    },
+    "userKeysEntry": {
+      "$comment": "13-e2ee.md §4.4: a user key record as a log entry, address hidden behind a VRF label.",
+      "type": "object",
+      "required": ["omxp", "type", "domain", "vrfKid", "label", "record", "issued"],
+      "properties": {
+        "omxp": { "const": 1 },
+        "type": { "const": "user-keys" },
+        "domain": { "$ref": "urn:omxp:schema:common#/$defs/domain" },
+        "vrfKid": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+        "label": { "$ref": "#/$defs/hash" },
+        "record": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+        "issued": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" }
+      },
+      "additionalProperties": false
+    },
+    "pinOverrideEntry": {
+      "$comment": "12-transparency.md §5.1: a pin override as a log entry.",
+      "type": "object",
+      "required": ["omxp", "type", "domain", "override", "issued"],
+      "properties": {
+        "omxp": { "const": 1 },
+        "type": { "const": "pin-override" },
+        "domain": { "$ref": "urn:omxp:schema:common#/$defs/domain" },
+        "override": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+        "issued": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" }
+      },
+      "additionalProperties": false
+    },
+    "entryProof": {
+      "$comment": "A log proof for any entry type (12 §4.1); policy proofs use logProof (key-set only).",
+      "type": "object",
+      "required": ["entry", "leafIndex", "path", "treeHead"],
+      "properties": {
+        "entry": { "oneOf": [{ "$ref": "#/$defs/keySet" }, { "$ref": "#/$defs/userKeysEntry" }, { "$ref": "#/$defs/pinOverrideEntry" }] },
+        "leafIndex": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "path": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/hash" } },
+        "treeHead": { "$ref": "#/$defs/treeHead" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,6 @@
+"@method": POST
+"@target-uri": https://mx.b.test/omxp/v1/deliveries
+"content-type": application/json
+"content-digest": sha-256=:nAJRN1J+ftaH/iyjan8KPbJNXT4s5h/jcHN1F6zt3Rs=:
+"idempotency-key": "k7Hq2xL0"
+"@signature-params": ("@method" "@target-uri" "content-type" "content-digest" "idempotency-key");created=1797066000;keyid="a.test#k1";nonce="bm9uY2UtMDAwMDAx";alg="ed25519";tag="omxp-hop"

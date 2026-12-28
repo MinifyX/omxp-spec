@@ -1,0 +1,1 @@
+{"omxp":1,"class":"personal","from":{"address":"alice@a.test","epoch":1},"to":[{"address":"bob@b.test"}],"subject":"Sealed","date":"2026-12-12T08:59:00Z","nonce":"sealedvector0001","thread":"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5e","body":[{"type":"text/plain","content":"Only Bob can read this."}]}

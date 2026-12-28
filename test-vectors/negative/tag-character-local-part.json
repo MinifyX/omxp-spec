@@ -1,0 +1,6 @@
+{
+  "description": "TAG LATIN CAPITAL LETTER A (U+E0041) in the local-part; the schema pattern cannot exclude it",
+  "expect": "invalid-address",
+  "input": "ali󠁁ce@a.test",
+  "kind": "address"
+}

@@ -1,0 +1,34 @@
+{
+  "answers": [],
+  "consents": [
+    {
+      "by": "b.test#rcpt1",
+      "participant": "bob@b.test",
+      "round": "sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8",
+      "sig": "V2GgXQKB8Co3YFlPVNsCW7xR6Rk6CAEPPaoME9j0UwbTkv33fvPMD_3bc9J7LcnFM_3DiGsmAT87hN-SfL9ZDw",
+      "state": "on",
+      "thread": "t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d"
+    }
+  ],
+  "description": "alice's request R1 got no agreement; she agrees to bob's request R2: her lone R1 does not block, she leaves it and R2 runs",
+  "expect": {
+    "answers": [],
+    "audience": [
+      [],
+      [
+        "bob@b.test"
+      ]
+    ],
+    "consents": [
+      "other-round"
+    ]
+  },
+  "joins": [
+    1
+  ],
+  "me": "alice@a.test",
+  "messages": [
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\"},\"to\":[{\"address\":\"bob@b.test\"}],\"cc\":[{\"address\":\"carol@b.test\"},{\"address\":\"dave@a.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T09:00:00Z\",\"nonce\":\"Mutua1N0nce00001\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readReceipt\":\"requested\"}",
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"bob@b.test\"},\"to\":[{\"address\":\"alice@a.test\"}],\"cc\":[{\"address\":\"carol@b.test\"},{\"address\":\"dave@a.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T11:00:00Z\",\"nonce\":\"Mutua1N0nce00006\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readReceipt\":\"requested\"}"
+  ]
+}

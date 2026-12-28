@@ -1,0 +1,57 @@
+{
+  "answers": [
+    {
+      "at": "2026-12-12T11:30:00Z",
+      "by": "a.test#rcpt1",
+      "message": "sha256:121141b065db4b089fa4017ed5c6f7b7842fa67ae18f83025eaa1dd95e773e68",
+      "rcpt": "alice@a.test",
+      "sig": "0htmBAM4cLzeWzlWNW28o5yEE7nazYq1zz6az0pYwqM1P8NeLXVZwzvnO4r2NjIde6QMMU0o_t-lLEIdAvm4Bw",
+      "status": "displayed"
+    }
+  ],
+  "consents": [
+    {
+      "by": "a.test#rcpt1",
+      "participant": "alice@a.test",
+      "round": "sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8",
+      "sig": "nAZun79Ucc7ZCRM3plxktpcC3a6TybJmfaarQE_kFBgB3wsMGHarO6Pebs2KXcioGY0Dq503JxIAc7MWGDvHDw",
+      "state": "on",
+      "thread": "t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d"
+    },
+    {
+      "by": "a.test#rcpt1",
+      "participant": "alice@a.test",
+      "round": "sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8",
+      "sig": "A1cDHCFyRidL6LfiBuAQ1S70aocUXELkIx1DPhobpx1BwMRFU815PzRqUVyQ0QSM7awxcV1GhUa39qO8xo8ZBw",
+      "state": "off",
+      "thread": "t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d"
+    }
+  ],
+  "description": "alice ended round R1, bob's new request starts R2; alice's old on and off are replayed and count for nothing in R2",
+  "expect": {
+    "answers": [
+      "not-a-member"
+    ],
+    "audience": [
+      [],
+      [],
+      [
+        "bob@b.test"
+      ]
+    ],
+    "consents": [
+      "other-round",
+      "other-round"
+    ]
+  },
+  "joins": [
+    0,
+    2
+  ],
+  "me": "carol@b.test",
+  "messages": [
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\"},\"to\":[{\"address\":\"bob@b.test\"}],\"cc\":[{\"address\":\"carol@b.test\"},{\"address\":\"dave@a.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T09:00:00Z\",\"nonce\":\"Mutua1N0nce00001\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readReceipt\":\"requested\"}",
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\"},\"to\":[{\"address\":\"bob@b.test\"}],\"cc\":[{\"address\":\"carol@b.test\"},{\"address\":\"dave@a.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T09:10:00Z\",\"nonce\":\"Mutua1N0nce00005\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readConsents\":[{\"by\":\"a.test#rcpt1\",\"participant\":\"alice@a.test\",\"round\":\"sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8\",\"sig\":\"nAZun79Ucc7ZCRM3plxktpcC3a6TybJmfaarQE_kFBgB3wsMGHarO6Pebs2KXcioGY0Dq503JxIAc7MWGDvHDw\",\"state\":\"on\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\"},{\"by\":\"a.test#rcpt1\",\"participant\":\"alice@a.test\",\"round\":\"sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8\",\"sig\":\"A1cDHCFyRidL6LfiBuAQ1S70aocUXELkIx1DPhobpx1BwMRFU815PzRqUVyQ0QSM7awxcV1GhUa39qO8xo8ZBw\",\"state\":\"off\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\"},{\"by\":\"b.test#rcpt1\",\"participant\":\"bob@b.test\",\"round\":\"sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8\",\"sig\":\"V2GgXQKB8Co3YFlPVNsCW7xR6Rk6CAEPPaoME9j0UwbTkv33fvPMD_3bc9J7LcnFM_3DiGsmAT87hN-SfL9ZDw\",\"state\":\"on\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\"}]}",
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"bob@b.test\"},\"to\":[{\"address\":\"alice@a.test\"}],\"cc\":[{\"address\":\"carol@b.test\"},{\"address\":\"dave@a.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T11:00:00Z\",\"nonce\":\"Mutua1N0nce00006\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readReceipt\":\"requested\"}"
+  ]
+}

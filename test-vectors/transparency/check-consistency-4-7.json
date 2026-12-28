@@ -1,0 +1,48 @@
+{
+  "description": "log1 tree heads of sizes 4 and 7 with their RFC 9162 consistency proof (first size a power of two)",
+  "expect": "ok",
+  "first": {
+    "log": "4Ug2nrWcfovhQIEeNduu6dyqyKgy2B7_7XiqftfNQJI",
+    "rootHash": "0-TWf7yune1CSkcqB8rEmigasWzMbJtb_bA1kmjmao8",
+    "sig": "C_17EvvwHORdGYc3WY6S1pwF8KJW3zf-M8ByWXzWBxdfmDreKteKlMK7mpM3rgTdEhi8Hop1t6eAz3EoO5_bAg",
+    "timestamp": "2026-12-12T06:00:00Z",
+    "treeSize": 4
+  },
+  "kind": "consistency",
+  "logs": {
+    "logs": [
+      {
+        "alg": "Ed25519",
+        "key": "AFXyyROOEvkOJv8YCih31SiRlkNmhqhP9wCDGoxgd4E",
+        "operator": "Log Operator One",
+        "state": "usable",
+        "url": "https://log1.test/omxp-log/v1"
+      },
+      {
+        "alg": "Ed25519",
+        "key": "GPM2KglxrfUwGte67SCEj10tWW22pkV4F9Dk3ZzmJv4",
+        "operator": "Log Operator Two",
+        "state": "usable",
+        "url": "https://log2.test/omxp-log/v1"
+      },
+      {
+        "alg": "Ed25519",
+        "key": "wpkeQf3GZ5JbR62_sHIF1MFNtObDDOPdG0FKlL6k9YY",
+        "operator": "Log Operator One",
+        "state": "usable",
+        "url": "https://log3.test/omxp-log/v1"
+      }
+    ]
+  },
+  "now": 1797066000,
+  "path": [
+    "yw7neVBF_him0zSHmFz8xU-kEui7-ZGIy_EiQtN3H94"
+  ],
+  "second": {
+    "log": "4Ug2nrWcfovhQIEeNduu6dyqyKgy2B7_7XiqftfNQJI",
+    "rootHash": "IGXIRj2iWHrU8bpi0V4OM8C_nQREgzYcTrn1kP-QDiE",
+    "sig": "ReHOdI76qZLCv1IWPCYPesHo55bjWsZC3y2JikfqaLmdNt770KQVymscRzaqjKhxzPg9bLW_cmzr9QLvA8wBDQ",
+    "timestamp": "2026-12-12T08:00:00Z",
+    "treeSize": 7
+  }
+}

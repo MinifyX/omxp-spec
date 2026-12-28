@@ -1,0 +1,17 @@
+# omxp-server configuration of b.example in the demo (see README.md).
+domain = "b.example"
+listen = "0.0.0.0:443"
+cert = "/certs/b.pem"
+key = "/certs/b.key"
+keys = "/data/keys"
+store = "/data/state.sqlite"
+admin = "127.0.0.1:8025"
+admin_token = "/data/admin.token"
+users = ["alice", "bob", "carol"]
+transparency = "enforce"
+logs = ["/loginfo/log1.json", "/loginfo/log2.json"]
+log_every = 5
+dns = ["198.51.100.53:53"]
+trust_anchor = "/certs/anchor.txt"
+test_ca = "/certs/ca.pem"
+allow_ips = ["198.51.100.11", "198.51.100.12", "198.51.100.21", "198.51.100.22"]

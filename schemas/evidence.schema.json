@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:evidence",
+  "title": "OMXP evidence bundle (09 §11)",
+  "type": "object",
+  "required": ["omxpEvidence", "message", "signature"],
+  "properties": {
+    "omxpEvidence": { "const": 1 },
+    "message": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+    "signature": { "type": "string", "minLength": 1 },
+    "receipts": { "type": "array", "maxItems": 64, "items": { "$ref": "urn:omxp:schema:receipt" } },
+    "timestamps": {
+      "type": "array", "maxItems": 16,
+      "items": {
+        "type": "object", "required": ["tst"],
+        "properties": { "tst": { "$ref": "urn:omxp:schema:common#/$defs/b64url" } },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+  "additionalProperties": false
+}

@@ -1,0 +1,21 @@
+{
+  "first": {
+    "log": "4Ug2nrWcfovhQIEeNduu6dyqyKgy2B7_7XiqftfNQJI",
+    "rootHash": "fFkU83GfHEPDK0pAEjvtBCOQV2XbA8qbHyx04yi6S-c",
+    "sig": "7gG_MThDQv-Z1Polnyw5vUe_bleeGxPQlLIShyWIRTv8Iuhoi23T0WY3cftk9p_hKSSIQDx0On5oPi5jmJ28Dw",
+    "timestamp": "2026-12-12T07:00:00Z",
+    "treeSize": 6
+  },
+  "path": [
+    "5PsxIg0Ua296hypIJudEaVruvCob1bN2ShkdgLkl83I",
+    "vk-ZfOb845SRzAEVMhrieI6D13T-nQy3YVK9f4A_7-U",
+    "0-TWf7yune1CSkcqB8rEmigasWzMbJtb_bA1kmjmao8"
+  ],
+  "second": {
+    "log": "4Ug2nrWcfovhQIEeNduu6dyqyKgy2B7_7XiqftfNQJI",
+    "rootHash": "IGXIRj2iWHrU8bpi0V4OM8C_nQREgzYcTrn1kP-QDiE",
+    "sig": "ReHOdI76qZLCv1IWPCYPesHo55bjWsZC3y2JikfqaLmdNt770KQVymscRzaqjKhxzPg9bLW_cmzr9QLvA8wBDQ",
+    "timestamp": "2026-12-12T08:00:00Z",
+    "treeSize": 7
+  }
+}

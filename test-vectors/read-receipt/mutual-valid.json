@@ -1,0 +1,58 @@
+{
+  "answers": [
+    {
+      "at": "2026-12-12T10:00:00Z",
+      "by": "b.test#rcpt1",
+      "message": "sha256:3f7bc0b6440c467dcb24b0dcf6cecbdb2d3537d617b124cb6bc99d2795d1e3d0",
+      "rcpt": "bob@b.test",
+      "sig": "B0-yAIA5gkVo8LRZAn_I4Y8RnVJatm2qVEdghQMl8FkFXGtHnBaNG-OhQ5VUXQvgbBHi8xE1n50nEjkKz9BSAg",
+      "status": "displayed"
+    }
+  ],
+  "consents": [
+    {
+      "by": "b.test#rcpt1",
+      "participant": "bob@b.test",
+      "round": "sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8",
+      "sig": "V2GgXQKB8Co3YFlPVNsCW7xR6Rk6CAEPPaoME9j0UwbTkv33fvPMD_3bc9J7LcnFM_3DiGsmAT87hN-SfL9ZDw",
+      "state": "on",
+      "thread": "t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d"
+    },
+    {
+      "by": "b.test#rcpt1",
+      "participant": "carol@b.test",
+      "round": "sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8",
+      "sig": "BnswDH2WwTWc4cR87xHjqPBF0jBNcsWkfKYFm_AkEtaBZlPgEjR1lPMEqBZ_PYEZmYINd05eK2IcCTb6faElAA",
+      "state": "on",
+      "thread": "t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d"
+    }
+  ],
+  "description": "Bob and carol agreed to alice's request; carol takes bob's displayed for the second message",
+  "expect": {
+    "answers": [
+      "accepted"
+    ],
+    "audience": [
+      [
+        "alice@a.test",
+        "bob@b.test"
+      ],
+      [
+        "alice@a.test",
+        "bob@b.test"
+      ]
+    ],
+    "consents": [
+      "accepted",
+      "accepted"
+    ]
+  },
+  "joins": [
+    0
+  ],
+  "me": "carol@b.test",
+  "messages": [
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\"},\"to\":[{\"address\":\"bob@b.test\"}],\"cc\":[{\"address\":\"carol@b.test\"},{\"address\":\"dave@a.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T09:00:00Z\",\"nonce\":\"Mutua1N0nce00001\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readReceipt\":\"requested\"}",
+    "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\"},\"to\":[{\"address\":\"bob@b.test\"}],\"cc\":[{\"address\":\"carol@b.test\"},{\"address\":\"dave@a.test\"}],\"subject\":\"Plans\",\"date\":\"2026-12-12T09:10:00Z\",\"nonce\":\"Mutua1N0nce00002\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Saturday?\"}],\"readConsents\":[{\"by\":\"a.test#rcpt1\",\"participant\":\"alice@a.test\",\"round\":\"sha256:a6af205b2b81e2cca13029b653652ee129c417455b2d086d2ab9bf2a16d891c8\",\"sig\":\"nAZun79Ucc7ZCRM3plxktpcC3a6TybJmfaarQE_kFBgB3wsMGHarO6Pebs2KXcioGY0Dq503JxIAc7MWGDvHDw\",\"state\":\"on\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\"}]}"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "cached": "b.test",
+  "description": "Fresh b.test policy signed by cached key adds an unendorsed key",
+  "expect": "key-change",
+  "fresh": {
+    "domain": "b.test",
+    "endpoint": "https://mx.b.test/omxp/v1",
+    "issued": "2026-12-02T00:00:00Z",
+    "keys": [
+      {
+        "alg": "Ed25519",
+        "kid": "k1",
+        "pub": "98p5ByuhaiDJNi2SOrndiZ1xXFU2G-EDoGDgO0Iw9YY",
+        "use": [
+          "message",
+          "hop"
+        ]
+      },
+      {
+        "alg": "Ed25519",
+        "kid": "rcpt1",
+        "pub": "u0IscFvZgC6iV6ZGVvkSDr2g7jJGuP0M5OolTOzBEe8",
+        "use": [
+          "receipt"
+        ]
+      },
+      {
+        "alg": "Ed25519",
+        "kid": "k9",
+        "pub": "ZzKWf8pSBCVXdTAonGntj8bcZ93U0VmjUdBYjcYh_QM",
+        "use": [
+          "hop"
+        ]
+      }
+    ],
+    "maxAge": 604800,
+    "omxp": 1,
+    "signatures": [
+      {
+        "kid": "k1",
+        "sig": "3qtEHcHglfjs0gl30KAcJbYuzXAsrqieGUMu6CyGTqdIWM1dhUKz7Kmu8_lej-amcxw-gmI6k8VQ73pGHvueBA"
+      }
+    ],
+    "stage": "coexist"
+  },
+  "kind": "continuity"
+}

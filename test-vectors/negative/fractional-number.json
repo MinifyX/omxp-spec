@@ -1,0 +1,6 @@
+{
+  "description": "OMXP has no fractional numbers",
+  "expect": "invalid-number",
+  "input": "{\"a\":1.5}",
+  "kind": "ijson"
+}

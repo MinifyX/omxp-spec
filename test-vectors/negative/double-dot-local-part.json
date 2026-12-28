@@ -1,0 +1,6 @@
+{
+  "description": "Local-part must be a dot-atom",
+  "expect": "invalid-address",
+  "input": "a..b@a.test",
+  "kind": "address"
+}

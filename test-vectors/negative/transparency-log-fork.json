@@ -1,0 +1,46 @@
+{
+  "description": "Two log1 tree heads of size 7 with different roots (split view)",
+  "expect": "transparency-invalid",
+  "first": {
+    "log": "4Ug2nrWcfovhQIEeNduu6dyqyKgy2B7_7XiqftfNQJI",
+    "rootHash": "IGXIRj2iWHrU8bpi0V4OM8C_nQREgzYcTrn1kP-QDiE",
+    "sig": "ReHOdI76qZLCv1IWPCYPesHo55bjWsZC3y2JikfqaLmdNt770KQVymscRzaqjKhxzPg9bLW_cmzr9QLvA8wBDQ",
+    "timestamp": "2026-12-12T08:00:00Z",
+    "treeSize": 7
+  },
+  "kind": "consistency",
+  "logs": {
+    "logs": [
+      {
+        "alg": "Ed25519",
+        "key": "AFXyyROOEvkOJv8YCih31SiRlkNmhqhP9wCDGoxgd4E",
+        "operator": "Log Operator One",
+        "state": "usable",
+        "url": "https://log1.test/omxp-log/v1"
+      },
+      {
+        "alg": "Ed25519",
+        "key": "GPM2KglxrfUwGte67SCEj10tWW22pkV4F9Dk3ZzmJv4",
+        "operator": "Log Operator Two",
+        "state": "usable",
+        "url": "https://log2.test/omxp-log/v1"
+      },
+      {
+        "alg": "Ed25519",
+        "key": "wpkeQf3GZ5JbR62_sHIF1MFNtObDDOPdG0FKlL6k9YY",
+        "operator": "Log Operator One",
+        "state": "usable",
+        "url": "https://log3.test/omxp-log/v1"
+      }
+    ]
+  },
+  "now": 1797066000,
+  "path": [],
+  "second": {
+    "log": "4Ug2nrWcfovhQIEeNduu6dyqyKgy2B7_7XiqftfNQJI",
+    "rootHash": "ykOhepCDgPEdKyuFdaE6nEAf_5otX2IpLdv4iSeWwZA",
+    "sig": "dF3RVQjx_ZauDAhL5oMFFdF7OpFmr1gVQ4PLqiB2iaxFveaqI0WAJT3t426NOwzxw3h11lV-pvxEVTpg2pAtDQ",
+    "timestamp": "2026-12-12T08:00:00Z",
+    "treeSize": 7
+  }
+}

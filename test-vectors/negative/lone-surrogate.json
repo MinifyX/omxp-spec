@@ -1,0 +1,6 @@
+{
+  "description": "Lone surrogate escape",
+  "expect": "invalid-json",
+  "input": "{\"a\":\"\\ud800\"}",
+  "kind": "ijson"
+}

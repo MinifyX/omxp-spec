@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:message",
+  "title": "OMXP message",
+  "type": "object",
+  "required": ["omxp", "class", "from", "date", "nonce", "thread", "body"],
+  "properties": {
+    "omxp": { "const": 1 },
+    "class": { "$ref": "urn:omxp:schema:common#/$defs/messageClass" },
+    "from": { "$ref": "urn:omxp:schema:common#/$defs/author" },
+    "to": { "type": "array", "items": { "$ref": "urn:omxp:schema:common#/$defs/mailbox" } },
+    "cc": { "type": "array", "items": { "$ref": "urn:omxp:schema:common#/$defs/mailbox" } },
+    "replyTo": { "type": "array", "items": { "$ref": "urn:omxp:schema:common#/$defs/mailbox" } },
+    "subject": { "$ref": "urn:omxp:schema:common#/$defs/displayString", "maxLength": 998 },
+    "date": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+    "tzOffset": { "type": "string", "pattern": "^[+-][0-9]{2}:[0-9]{2}$" },
+    "nonce": { "type": "string", "minLength": 11 },
+    "thread": { "type": "string", "pattern": "^t_[A-Za-z0-9-]{20,64}$" },
+    "inReplyTo": { "type": "array", "items": { "$ref": "urn:omxp:schema:common#/$defs/hash" } },
+    "body": {
+      "type": "array",
+      "minItems": 1,
+      "contains": { "properties": { "type": { "const": "text/plain" } } },
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string" },
+          "content": { "type": "string" },
+          "blob": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+          "key": { "type": "string", "pattern": "^[A-Za-z0-9_-]{22}$" },
+          "lang": { "type": "string", "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$" }
+        },
+        "oneOf": [{ "required": ["content"] }, { "required": ["blob"] }],
+        "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+        "additionalProperties": false
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["blob", "size", "type"],
+        "properties": {
+          "blob": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+          "key": { "type": "string", "pattern": "^[A-Za-z0-9_-]{22}$" },
+          "size": { "type": "integer", "minimum": 0 },
+          "type": { "type": "string" },
+          "name": { "$ref": "urn:omxp:schema:common#/$defs/fileName" },
+          "disposition": { "enum": ["attachment", "inline"] }
+        },
+        "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+        "additionalProperties": false
+      }
+    },
+    "auto": { "enum": ["generated", "replied"] },
+    "actor": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["type", "onBehalfOf"],
+        "properties": {
+          "type": { "enum": ["human", "agent", "service"] },
+          "address": { "$ref": "urn:omxp:schema:common#/$defs/address" },
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+:[A-Za-z0-9._-]{1,64}$" },
+          "name": { "$ref": "urn:omxp:schema:common#/$defs/displayString", "maxLength": 256 },
+          "onBehalfOf": { "type": "string", "maxLength": 254 },
+          "grant": { "type": "string", "maxLength": 128 },
+          "role": { "enum": ["sent", "drafted"] }
+        },
+        "anyOf": [{ "required": ["address"] }, { "required": ["id"] }],
+        "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+        "additionalProperties": false
+      }
+    },
+    "list": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 255 },
+        "name": { "$ref": "urn:omxp:schema:common#/$defs/displayString", "maxLength": 256 },
+        "kind": { "enum": ["marketing", "newsletter", "product-update", "discussion", "mandatory"] },
+        "unsubscribe": { "type": "boolean" },
+        "post": { "$ref": "urn:omxp:schema:common#/$defs/address" },
+        "archive": { "$ref": "urn:omxp:schema:common#/$defs/httpsUrl" },
+        "subjectPrefix": { "$ref": "urn:omxp:schema:common#/$defs/displayString", "maxLength": 64 },
+        "footer": { "type": "string", "maxLength": 4096 }
+      },
+      "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+      "additionalProperties": false
+    },
+    "verification": { "$ref": "urn:omxp:schema:verification" },
+    "content": { "type": "array", "maxItems": 64, "items": { "$ref": "urn:omxp:schema:content#/$defs/object" } },
+    "critical": { "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": { "type": "string", "pattern": "^(x-[a-z0-9-]{1,30}|[a-z][a-z0-9-]{0,31})$" } },
+    "supersedes": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+    "forwarded": {
+      "type": "object",
+      "required": ["kind", "original", "chain"],
+      "properties": {
+        "kind": { "enum": ["omxp", "smtp", "omxp-sealed", "sealed"] },
+        "original": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+        "signature": { "type": "string" },
+        "smtpAuth": { "$ref": "urn:omxp:schema:common#/$defs/smtpAuth" },
+        "chain": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "urn:omxp:schema:common#/$defs/hash" } },
+        "evidence": { "$ref": "urn:omxp:schema:common#/$defs/hash" }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "enum": ["omxp", "omxp-sealed", "sealed"] } } }, "then": { "required": ["signature"] } },
+        { "if": { "properties": { "kind": { "const": "smtp" } } }, "then": { "required": ["smtpAuth"], "not": { "required": ["evidence"] } } }
+      ],
+      "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+      "additionalProperties": false
+    },
+    "sensitivity": { "enum": ["public", "internal", "confidential", "restricted"] },
+    "retention": { "enum": ["invoice", "commercial-letter", "contract", "other"] },
+    "readReceipt": { "const": "requested" },
+    "readConsents": { "type": "array", "minItems": 1, "maxItems": 40, "items": { "$ref": "urn:omxp:schema:read-consent" } }
+  },
+  "allOf": [
+    { "if": { "required": ["actor"] }, "then": { "not": { "anyOf": [{ "required": ["readReceipt"] }, { "required": ["readConsents"] }] } } },
+    { "if": { "properties": { "class": { "const": "bulk" } } },
+      "then": { "required": ["list"], "properties": { "list": { "required": ["id", "kind"] } } } },
+    { "if": { "properties": { "class": { "enum": ["personal", "auto-reply", "verification"] } } },
+      "then": { "not": { "required": ["list"] } } },
+    { "if": { "properties": { "class": { "const": "auto-reply" } } },
+      "then": { "required": ["auto"], "properties": { "auto": { "const": "replied" } } } },
+    { "if": { "properties": { "class": { "enum": ["transactional", "notification", "verification"] } } },
+      "then": { "required": ["auto"], "properties": { "auto": { "const": "generated" } } } },
+    { "if": { "properties": { "class": { "const": "personal" } } },
+      "then": { "not": { "required": ["auto"] } } },
+    { "if": { "properties": { "class": { "const": "verification" } } },
+      "then": { "required": ["verification"] },
+      "else": { "not": { "required": ["verification"] } } }
+  ],
+  "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+  "additionalProperties": false
+}

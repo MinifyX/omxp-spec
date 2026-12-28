@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-01T00:00:00Z",
+  "logs": [
+    {
+      "operator": "Example Log Operator A",
+      "url": "https://log1.example.org/omxp-log/v1",
+      "alg": "Ed25519",
+      "key": "3VX-yufEvRoK2qOgxVLlV6HzzqBf7hpRC_Z2MwcSWag",
+      "state": "usable"
+    },
+    {
+      "operator": "Example Log Operator B",
+      "url": "https://log.example.net/omxp-log/v1",
+      "alg": "Ed25519",
+      "key": "x-qbYEMO5zTKz0pDYDfsWqOMWZ-T9c7d9V5z3a1U95Q",
+      "state": "usable"
+    },
+    {
+      "operator": "Example Log Operator A",
+      "url": "https://log0.example.org/omxp-log/v1",
+      "alg": "Ed25519",
+      "key": "p99C7-B8zYjzinTPM-V-Vx3_UakV9yPUJdpJzNj4glo",
+      "state": "readonly"
+    }
+  ]
+}

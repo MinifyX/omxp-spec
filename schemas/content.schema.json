@@ -1,0 +1,1077 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:content",
+  "title": "OMXP content objects (08-structured-content.md)",
+  "$defs": {
+    "str": {
+      "$ref": "urn:omxp:schema:common#/$defs/displayString",
+      "maxLength": 1024
+    },
+    "action": {
+      "type": "object",
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/str"
+        },
+        "url": {
+          "$ref": "urn:omxp:schema:common#/$defs/httpsUrl"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "money": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "urn:omxp:schema:common#/$defs/amount"
+        },
+        "currency": {
+          "$ref": "urn:omxp:schema:common#/$defs/currency"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/str"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "price": {
+          "$ref": "#/$defs/money"
+        },
+        "image": {
+          "$ref": "urn:omxp:schema:common#/$defs/hash"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "party": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/str"
+        },
+        "vatId": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[A-Za-z0-9]{2,14}$"
+        },
+        "leitwegId": {
+          "type": "string",
+          "maxLength": 46
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "object": {
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^([a-z-]+|[a-z0-9.-]+:[A-Za-z0-9-]+)$",
+          "not": {
+            "enum": [
+              "verification"
+            ]
+          }
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "actions": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "event"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "invoice"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/invoice"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "order"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/order"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "shipment"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/shipment"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "receipt"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/receipt"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "notification"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/notification"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "security-alert"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/security-alert"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "response"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/response"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "approval",
+                  "poll"
+                ]
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/choice"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "reservation"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/reservation"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "signature-request"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/signature-request"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ticket"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/ticket"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "contact"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/contact"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "subscription"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/subscription"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "document"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/document"
+          }
+        }
+      ]
+    },
+    "event": {
+      "required": [
+        "method",
+        "event"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "method": {
+          "enum": [
+            "publish",
+            "request",
+            "reply",
+            "cancel",
+            "counter",
+            "declinecounter"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "meeting",
+            "booking"
+          ]
+        },
+        "event": {
+          "type": "object",
+          "required": [
+            "@type",
+            "uid",
+            "sequence"
+          ],
+          "properties": {
+            "@type": {
+              "const": "Event"
+            },
+            "uid": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "title": {
+              "$ref": "urn:omxp:schema:common#/$defs/displayString",
+              "maxLength": 1024
+            },
+            "description": {
+              "$ref": "urn:omxp:schema:common#/$defs/displayString",
+              "maxLength": 4096
+            }
+          }
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "invoice": {
+      "required": [
+        "number",
+        "issueDate",
+        "currency",
+        "gross",
+        "document"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "number": {
+          "$ref": "#/$defs/str"
+        },
+        "issueDate": {
+          "$ref": "urn:omxp:schema:common#/$defs/date"
+        },
+        "dueDate": {
+          "$ref": "urn:omxp:schema:common#/$defs/date"
+        },
+        "seller": {
+          "$ref": "#/$defs/party"
+        },
+        "buyer": {
+          "$ref": "#/$defs/party"
+        },
+        "currency": {
+          "$ref": "urn:omxp:schema:common#/$defs/currency"
+        },
+        "net": {
+          "$ref": "urn:omxp:schema:common#/$defs/amount"
+        },
+        "tax": {
+          "$ref": "urn:omxp:schema:common#/$defs/amount"
+        },
+        "gross": {
+          "$ref": "urn:omxp:schema:common#/$defs/amount"
+        },
+        "payee": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/str"
+            },
+            "iban": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$"
+            },
+            "bic": {
+              "type": "string",
+              "pattern": "^[A-Z0-9]{8}([A-Z0-9]{3})?$"
+            }
+          },
+          "patternProperties": {
+            "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+          },
+          "additionalProperties": false
+        },
+        "orderRef": {
+          "$ref": "#/$defs/str"
+        },
+        "document": {
+          "type": "object",
+          "required": [
+            "blob",
+            "format"
+          ],
+          "properties": {
+            "blob": {
+              "$ref": "urn:omxp:schema:common#/$defs/hash"
+            },
+            "format": {
+              "enum": [
+                "xrechnung-cii",
+                "xrechnung-ubl",
+                "zugferd",
+                "pdf"
+              ]
+            },
+            "profile": {
+              "enum": [
+                "minimum",
+                "basic-wl",
+                "basic",
+                "en16931",
+                "extended",
+                "xrechnung"
+              ]
+            }
+          },
+          "patternProperties": {
+            "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+          },
+          "additionalProperties": false
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "order": {
+      "required": [
+        "orderId",
+        "merchant",
+        "status"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "orderId": {
+          "$ref": "#/$defs/str"
+        },
+        "merchant": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/str"
+            }
+          },
+          "patternProperties": {
+            "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+          },
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        "total": {
+          "$ref": "#/$defs/money"
+        },
+        "status": {
+          "enum": [
+            "placed",
+            "confirmed",
+            "cancelled",
+            "returned"
+          ]
+        },
+        "url": {
+          "$ref": "urn:omxp:schema:common#/$defs/httpsUrl"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "shipment": {
+      "required": [
+        "carrier",
+        "status"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "carrier": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/str"
+            },
+            "domain": {
+              "$ref": "urn:omxp:schema:common#/$defs/domain"
+            }
+          },
+          "patternProperties": {
+            "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+          },
+          "additionalProperties": false
+        },
+        "trackingNumber": {
+          "$ref": "#/$defs/str"
+        },
+        "trackingUrl": {
+          "$ref": "urn:omxp:schema:common#/$defs/httpsUrl"
+        },
+        "status": {
+          "enum": [
+            "label-created",
+            "in-transit",
+            "out-for-delivery",
+            "delivered",
+            "exception",
+            "pickup-ready"
+          ]
+        },
+        "eta": {
+          "$ref": "urn:omxp:schema:common#/$defs/timestamp"
+        },
+        "pickupPoint": {
+          "$ref": "#/$defs/str"
+        },
+        "orderRef": {
+          "$ref": "#/$defs/str"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "receipt": {
+      "required": [
+        "merchant",
+        "paidAt",
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "merchant": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/str"
+            }
+          },
+          "patternProperties": {
+            "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+          },
+          "additionalProperties": false
+        },
+        "paidAt": {
+          "$ref": "urn:omxp:schema:common#/$defs/timestamp"
+        },
+        "amount": {
+          "$ref": "urn:omxp:schema:common#/$defs/amount"
+        },
+        "currency": {
+          "$ref": "urn:omxp:schema:common#/$defs/currency"
+        },
+        "method": {
+          "$ref": "#/$defs/str"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        "tax": {
+          "$ref": "urn:omxp:schema:common#/$defs/amount"
+        },
+        "document": {
+          "$ref": "urn:omxp:schema:common#/$defs/hash"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "notification": {
+      "required": [
+        "severity",
+        "summary"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "critical",
+            "resolved"
+          ]
+        },
+        "dedupeKey": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "summary": {
+          "$ref": "#/$defs/str"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "service": {
+              "$ref": "#/$defs/str"
+            },
+            "project": {
+              "$ref": "#/$defs/str"
+            },
+            "url": {
+              "$ref": "urn:omxp:schema:common#/$defs/httpsUrl"
+            }
+          },
+          "patternProperties": {
+            "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+          },
+          "additionalProperties": false
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "security-alert": {
+      "required": [
+        "event",
+        "at"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "event": {
+          "enum": [
+            "new-login",
+            "password-changed",
+            "email-changed",
+            "mfa-changed",
+            "recovery-started",
+            "recovery-completed",
+            "other"
+          ]
+        },
+        "at": {
+          "$ref": "urn:omxp:schema:common#/$defs/timestamp"
+        },
+        "device": {
+          "$ref": "#/$defs/str"
+        },
+        "location": {
+          "$ref": "#/$defs/str"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "response": {
+      "required": [
+        "to",
+        "choice"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "to": {
+          "type": "object",
+          "required": [
+            "message",
+            "object"
+          ],
+          "properties": {
+            "message": {
+              "$ref": "urn:omxp:schema:common#/$defs/hash"
+            },
+            "object": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "patternProperties": {
+            "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+          },
+          "additionalProperties": false
+        },
+        "choice": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "choice": {
+      "required": [
+        "question",
+        "options"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "question": {
+          "$ref": "#/$defs/str"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "label": {
+                "$ref": "#/$defs/str"
+              }
+            },
+            "patternProperties": {
+              "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "multi": {
+          "type": "boolean"
+        },
+        "deadline": {
+          "$ref": "urn:omxp:schema:common#/$defs/timestamp"
+        },
+        "requiredFrom": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:omxp:schema:common#/$defs/address"
+          }
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "reservation": {
+      "required": [
+        "kind",
+        "reservationId",
+        "provider"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "kind": {
+          "enum": [
+            "flight",
+            "train",
+            "bus",
+            "hotel",
+            "car",
+            "event"
+          ]
+        },
+        "reservationId": {
+          "$ref": "#/$defs/str"
+        },
+        "provider": {
+          "$ref": "#/$defs/str"
+        },
+        "segments": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/str"
+              },
+              "to": {
+                "$ref": "#/$defs/str"
+              },
+              "depart": {
+                "$ref": "urn:omxp:schema:common#/$defs/timestamp"
+              },
+              "arrive": {
+                "$ref": "urn:omxp:schema:common#/$defs/timestamp"
+              },
+              "seat": {
+                "$ref": "#/$defs/str"
+              }
+            },
+            "patternProperties": {
+              "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "ticket": {
+          "type": "object",
+          "required": [
+            "format",
+            "payload"
+          ],
+          "properties": {
+            "format": {
+              "enum": [
+                "qr",
+                "aztec",
+                "pdf417"
+              ]
+            },
+            "payload": {
+              "type": "string",
+              "maxLength": 4096
+            }
+          },
+          "patternProperties": {
+            "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+          },
+          "additionalProperties": false
+        },
+        "pass": {
+          "$ref": "urn:omxp:schema:common#/$defs/hash"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "signature-request": {
+      "required": [
+        "document",
+        "provider",
+        "signUrl"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "document": {
+          "type": "object",
+          "required": [
+            "blob"
+          ],
+          "properties": {
+            "blob": {
+              "$ref": "urn:omxp:schema:common#/$defs/hash"
+            }
+          },
+          "patternProperties": {
+            "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+          },
+          "additionalProperties": false
+        },
+        "provider": {
+          "$ref": "urn:omxp:schema:common#/$defs/domain"
+        },
+        "deadline": {
+          "$ref": "urn:omxp:schema:common#/$defs/timestamp"
+        },
+        "signUrl": {
+          "$ref": "urn:omxp:schema:common#/$defs/httpsUrl"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "ticket": {
+      "required": [
+        "ticketId",
+        "status"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "ticketId": {
+          "$ref": "#/$defs/str"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "pending",
+            "solved",
+            "closed"
+          ]
+        },
+        "queue": {
+          "$ref": "#/$defs/str"
+        },
+        "url": {
+          "$ref": "urn:omxp:schema:common#/$defs/httpsUrl"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "contact": {
+      "required": [
+        "card"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "card": {
+          "type": "object",
+          "required": [
+            "@type"
+          ],
+          "properties": {
+            "@type": {
+              "const": "Card"
+            }
+          }
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "subscription": {
+      "required": [
+        "service"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "service": {
+          "$ref": "#/$defs/str"
+        },
+        "plan": {
+          "$ref": "#/$defs/str"
+        },
+        "renewsAt": {
+          "$ref": "urn:omxp:schema:common#/$defs/timestamp"
+        },
+        "amount": {
+          "$ref": "urn:omxp:schema:common#/$defs/amount"
+        },
+        "currency": {
+          "$ref": "urn:omxp:schema:common#/$defs/currency"
+        },
+        "cancelUrl": {
+          "$ref": "urn:omxp:schema:common#/$defs/httpsUrl"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    },
+    "document": {
+      "required": [
+        "reference",
+        "issuer",
+        "blob"
+      ],
+      "properties": {
+        "type": true,
+        "id": true,
+        "actions": true,
+        "reference": {
+          "$ref": "#/$defs/str"
+        },
+        "issuer": {
+          "$ref": "#/$defs/str"
+        },
+        "legalBasis": {
+          "$ref": "#/$defs/str"
+        },
+        "deadline": {
+          "$ref": "urn:omxp:schema:common#/$defs/timestamp"
+        },
+        "blob": {
+          "$ref": "urn:omxp:schema:common#/$defs/hash"
+        }
+      },
+      "patternProperties": {
+        "^[a-z0-9-]+:[A-Za-z0-9-]+$": {}
+      },
+      "additionalProperties": false
+    }
+  }
+}

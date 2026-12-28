@@ -1,0 +1,7 @@
+{
+  "description": "Direct delivery signed with retired a.test#k0",
+  "expect": "retired-key",
+  "kind": "message-signature",
+  "message": "{\"omxp\":1,\"class\":\"personal\",\"from\":{\"address\":\"alice@a.test\",\"name\":\"Alice\"},\"to\":[{\"address\":\"bob@b.test\",\"name\":\"Bob\"}],\"subject\":\"Holiday photos\",\"date\":\"2026-12-12T08:59:00Z\",\"nonce\":\"kq3Zr4lW0x8VtM2a\",\"thread\":\"t_0193f2a4-6c1e-7b52-9a4d-8f1e2c3b4a5d\",\"body\":[{\"type\":\"text/plain\",\"content\":\"Hi Bob, notes attached.\",\"lang\":\"en\"}],\"attachments\":[{\"blob\":\"sha256:bfa4b88b42a1e3b6c9f89455efcb66aac7f1d00517b926a2a95fc7dbd55dbe3c\",\"size\":14,\"type\":\"text/plain\",\"name\":\"notes.txt\",\"disposition\":\"attachment\"}]}",
+  "signature": "s1=:SsOtObd731Ud8S3m1UVYK+++gDphT/E2kX1IxnLsDRc6XaCOGAy9JGFBm8scKKMlA0UrV0d3Penqq4KflkhHAw==:;kid=\"a.test#k0\""
+}

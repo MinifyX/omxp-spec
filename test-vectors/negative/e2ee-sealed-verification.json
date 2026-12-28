@@ -1,0 +1,31 @@
+{
+  "description": "A sealed inner message of class verification: the domain signed it without seeing the class",
+  "envelope": {
+    "blobs": [],
+    "from": "alice@a.test",
+    "message": "sha256:c0280a380e8fce57c05af7855aaed1b7c960e849f7db0c1177ca02070b4b6cb1",
+    "messageSize": 1617,
+    "rcpt": [
+      "bob@b.test"
+    ],
+    "sealed": {
+      "kind": "hpke",
+      "wraps": {
+        "bob@b.test": [
+          {
+            "ct": "8S9P8Lrt9XMs8VuN9nEELyxEsMvUtLZN8MaeMuC7uuHtiByYarCEf2dS9FftSJay",
+            "enc": "9SLr6P6jAn_6lOOEJQA8Qr-qoUzA01yyv_oTKEYn84ZXOHbRhgZK0HriJz9s2g_IqYNwBwQOnaBR2hF-Xnkr7fAqRIT0pVBC-T0oJs40zn69V5c_B43hj1cnaU7ALpzIUTFMxjPaexHrSTqDEM6DL3NENkj9230VpfdgH9BKvqUVR6jrSr9q2sgim1ntEEYB7oJJsvd2wIZLpTItHVotnjsQzbcGiMd3cluZSI9EkmAsDSISjM4ApkSY61qfAox5A1gAIhEzwmOqhuWYgvfKPW50HMdv5EWlQPlOMjfI0jWnv1jGXWzz_agtowfgcGvFZRG7-LrNAmNRWHhbEcXsibl5zBPOLyzJ_zezKykAlcSad5oo_-BZq_YOZjIjySsezb7cPPNiZt10-CTfzf9lZEnLNWXVWftuttnD2-lUf-eHe7nAvs_xn-SNEAPx8KJPTgilIfAvbD9jh_YgnyHkEch2OK48i6cFEOxCTgnqzwJgVEuBCdrSQxBBbZqyq5TcMv7EgDIg04D_PHsk_WLARQwoFnopvwQ15jgDtqrcFYZK1Qv9Qlo0QHz-PZ-cd6Dre-qSM6dVjj6TkgSepM76aGw7Lb9U93jF4Muw0bh9qhXj_ilJs_QoGFPtoweSchatmCZnPycTN0k2i2_EDt94-kLG3SL116FaJ9GVbHnUot5Z9aqS6pfq8D1VtL9wXJC1V5sc9GMy5vvae3y7cERDGn2rasKmCdAJDZ5iWyOEQjUZKIGEtrV_x5NviNBoaXf8xsEQjGpDYtFGPgl0EAw-XPG-fVIjOFdfBZkm-pUoMP56wSQjKy1yGsqjKBULLtCju8dyoiUmwLipmArORqLcxKKrUL6vzoA7d6wk4AqRzNbv-Pkwk4JR9DoK-6CE88HSyQ-K4Pd8AOZ-R403oMS5JA6U49SDHUFnlITqxJF15cmZJaqdJBBTfwygdi-OAxkpvNxvm2vBnbMxf1ND8Y5gZJPYjhfgnvAZpqjdvghixVQESapUSutjl9n6vp9a4M-ZiAvIumuJ4T8S7sy1iHns55URH4mFHQSaPjlEhdvb2GVgV8fe-0TrHA44AXm2NMcFJtLSim7MvhWqdQq2kxHQNqGTqIJiOONkVMUwdfSFVkS24MElhgO-VH5-7kf3J3dyoCqXhqSukQ4_UZWxS9XB64W-cmREtJdEZW8uULNgl2DQt2MyRp-3bXksNrKBTusSYY3HUn1ciTWCCWzUo_KmkP7SzQ7bMpTXUvdmWAA5Rv3JfMAaA8jb4R2pLxKpsW335l_UaTriT8T5sbwB8i-dvXaCrBPhbPvpa7O8b8Bn0GesZw0Gd1raU3ybz0wsAvZPZMF9ZfI3OkDYk-kOdfqIFia-nRro3l2CX6mCSpTS9Ua6xKmTbh1UvydoUzCz86rbX8IcR9nbAgMiUjiCIF_QxX7sQfelykEOfMoYH6rb6HIfMCAMy9IkJzB7E2Bt8WP3jL_h1S5yWerKmdf1hDwiYw",
+            "kid": "x1"
+          }
+        ]
+      }
+    }
+  },
+  "expect": "sealed-mismatch",
+  "keySeedHex_TEST_ONLY": "c78212492c355cfce54d1de6ec7b9bc303f21412dec7c71cf1f08b5524c34f08",
+  "kid": "x1",
+  "kind": "e2ee-open",
+  "outer": "{\"omxp\":1,\"sealed\":\"hpke\",\"from\":\"alice@a.test\",\"fromEpoch\":1,\"date\":\"2026-12-12T08:59:00Z\",\"inner\":\"sha256:81deb0a7cc1944f5371e0904493bcbf51682af4601173110f21c1f51efae4206\",\"aead\":\"AES-256-GCM\",\"nonce\":\"_pqWVewA25qlP8H1\",\"ct\":\"ETEHSyQtBErl4JvjlCxIVWEh9mYDOPMctY3YbOH8sMXFk-Tv6fKNJZgcvUVQyh3AYve4ngUBIZvk4UhTo4_-0-s8YbAR6yvRR1ZnhBL0F-aLrAT_FzsXyaCC6NYJpaHASvsmL3DMfasqLtlsVRDuh03jVBry8p_tWh8HqN8Bi1rySKLoQUfKFtU-dV6CsqJyna_cN00pxOkcboYymzV3qOtuQDPk2XBeMJ7CHvKD4gxocd5amB5t1OPL5VPgvau_NIYMX0KCgT0MuJ53rrG9jbU5OibXodLQajPUaCApZLn5mfrQRm_v1zRFmwjWzbYC_TOQD_vWrymQ9nNvWP3QzkZNaqnzP3Ddbc1rN2mqFKIpaOhZzK6kxmbxZD3G2hklKYsUioFZ0DWuThwfVzdICMO3hJVBxTC_D6VRu8Q4_H71kXDzDxIt6mMEqPZlJ9wTSUK_1WFtW0vHGp3vLLqFq__Mt-0ijP9YacRNiCBmPQl6Hzbuq6IjQsfqkDHmWO2sdgX6eTVLuCV_HBnfrC6ZGephL2S5FMk_arxLkTzjeuXkOF2fihEXaR2mmsO5AKT993l8lsyXqTbiej1ZP3qyaKah4HgGgxwvhOajGWkfI4Fgmc8Z5WueQSbXVHu3hLRqGk3fXCaQQWz1JRxuriVArNcMw4GG-mzhOM3NsRJNqTAsdwWdSwYG_cjaDbXfeRXatOhV0jdEEugxhjijTCcbemD1ytZVN9sz6o_Gpko50tBK55KRBHd27Hox1W12rY2cZuBg_opuwaRERStoFboLrtNnediEQDrmEtGSmi9VRl59DJ1uW4T-Y23n4p4-vvtz2ursLByX2XuomH0PKCcakQG6fuDTu4WX7ckAzq83kQiynXQmumCqlGm4hPy9fDNQE3cAlcG8jgNbx2XAJhDRUR6jOOd3G3z9RCLPknL6MOI78g0lmkUSCZ9gXuz2CGaq5QRqb92BqvusccZu9ceoV2KcmpBp1JzgqaPsNIcDtVUU9Vb1xsqWp554v27pGS2eVbkyCaq_mLh-FMQzBE2r0KOR7RFGpTxXivn4AAUwBV3ReljZd3VV_OHiAKy0VdRmlRhV7Zzt_LYRC9Zx0kauQEgh2DGSaMx4MLxXPA33ppJDn8DBqzDVzPE0NPYmPUlUY7wTG_sz6GfMigf9EKbY16R667ww_cyjO-bv3CTddulkwcjynfVfwDHcecwg9-aSbAQaAfkefNvcMT4QBxBLOuxjaHb75tEeP_8eDHz9zTp4LJv0qlZhG8jTGmx2xDYuz1xNIj4olaFIcHhpj-VYTPgDyY8bt8Y5uT0MsREyFGzcl4RWDvxKn5VWwOx3Bk7doGuYl-rXhcs0K2ATjzymMGplRMi5UIFUMyOcORfsREk\"}",
+  "rcpt": "bob@b.test",
+  "signature": "s1=:V/t6jy9ALo71Yvn0Op2bxSEENAkNHM5CvQ4oKIOH+r1TOm18JVqIs52ZLUFRj6un5BiGuig7KCF/1aT53ZCRDw==:;kid=\"a.test#k1\""
+}

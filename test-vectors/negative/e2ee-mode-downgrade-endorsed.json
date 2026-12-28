@@ -1,0 +1,70 @@
+{
+  "description": "Pinned device-mode record, fresh server-mode record under a new account key endorsed by the pinned one (rule 2)",
+  "expect": "key-change",
+  "fresh": {
+    "account": {
+      "alg": "Ed25519",
+      "endorsement": {
+        "pub": "fDPJRa9Pub0JpqqV174P7MQTbyczLF4DsUfe2XdUqzI",
+        "sig": "IG-Td6fqsEGavLcGX1LFFYjue9kFPV1bbUU0l52TIm89L38njO3npSvu0v2XxniD87dJ3kuNoADSdzey1JHKCQ"
+      },
+      "pub": "EFVYORtt4z12ZruLRSHSXJxGmPo-xQ4mGxi-6TjI5Sc"
+    },
+    "accountSig": "iAVds7kEkX_Yjwm2xav1gPnihC_s0I5PcPBsS14QPH3Qcc-2V86cxY2GSFFeDIfGMLdjP7hUIzUJzE_ZHL7mAA",
+    "address": "bob@b.test",
+    "epoch": 1,
+    "expires": "2027-01-11T08:59:00Z",
+    "issued": "2026-12-12T08:59:00Z",
+    "keys": [
+      {
+        "alg": "X-Wing",
+        "kid": "x1",
+        "pub": "gZuShuUI17eLxVkOEEqanNExtvU5NCO9aMK-x9BaMaFgGkwGi6CKdtjFNGq9sRY7BIRjhiSpSFTOmcBYp4EVSbWhkFuJZfLHnnchmqylesA6afiNEIZH96KuMRofMkdPq4h9dtDPw-CuD_p97OU6V7nPg9XGa4eyjRgOaNFHddqS-YVbL5JWVJiMlwR2oHbINEaZ3lBBK2LCADA_tlBAE7OlksAY15qvsylOGZU8hPEB2kDEjyw9GlJ2PZaEbZjIdtqE2JqRIrLGo0Be5QUMqcKghogLrbST3oDGEVfH6iuuw7LJj0i75EEx1zU4SFyKpYZjZnMHZDKGcHPBFed2pnWoTzIbk1fNsjYHF6wWqYhnw4A6sLtkhWzFHsTMQaUbDbaR8kJ_llgJ_eNKkXatc5IXWga7qYahkHhpZsYW5uAT7uuDpHSY2IB5qmE4pLGqEKPCDfc22qBN8mh6HHORJ6t8S4lmGigZT2VEHZQ6_LYX50ATRnQbHrqpR-wO_4N9iHYP8GmmWdu8O2Wlz6gHGCiksneC3PUxWsAp0eSpBNkgOawsZ-edUEJTzRetVWysjegyn-kBVwY0P6eBclZzvcZ_ANBpfOYL15B0ieiYiWyfQ6VxkGmQQSmzK8ayV0uTBGO87muI-NN4L9iJOpNcpaFgTSJXC4gWTlFh3kaCRkNMEBw1HzooiHOkY5ojNRa3TkCS_Sg58mFTIUxz94x5upBZUCF2DFJLHuDIk4iE2rPM-BiPivJ3iqMZEXAV3tC3RLMr2Po_TNu-LYuXhpECuwrPvSIk3UujACeMnQGxzvM2E5YCQGodYVGVdYy3o7aMnRjCNDNjr9ZMYfsnVjge_3pHU3E8fhKDryuDgKo1r_sxkSbBL6Nw1ZUJQTa6tfVsSXsmJrVxygQ175iUflPHHTdXlrqYxzev_tU2XmaXphZTdbdpxtNYCQSJe8iSKyuja_ohBxOG3dwV5AYcfTVZt9avu9aectJ744KWlcxYaIp6H4xkJSpBSIsBLBQgkTVPE7yQyLXCuARj9oQrliYLwqtonFWFJVlTEasISTeFw-Bch-dvZjOOTnOJKZkwYKAp-LnDYgZZAVOHXVVk7wV-ffWUmfyJjWM5BbpomZUUjahctQyLB9Iu6WeFmcaxy6RGN3G9_-G5FtNpcPM_9_UtHaOPKVwssIClvrRaKoBy06eU_3FQwARefDJQitqWg3ZoJKlzsmxNpJaHkfgC3CAw9kBbo3tMb6lr0bZ0MXGVqCMfzHRONiZzFjlXP4SMIdtcEKNrAQiclJN3GORTlrCzqdd94yHIodlm1dsFlPJVLtFIk-B3WRaVh0sB6AmpQQdCeAcsoClJtMhBqXIzmLk3dmN4vAVvL9tn0tRVRUVpC5UVRaBFPmtNFUJROiUBldc0DmWQEISIn8RaU9x-TraAYewH7GS7DXgJFEJq8CVPj_aoFlFh2igTMfBlfCZDr5DOM5Bsd5ySnbewlbUyKWBPePQRRfqz9VdeHENbA-MVrSw7kUI4zrwfuJkZU9Mi8JPDpDqyfl92XswiOrjezQhLH61BvjOGzaFHCzxJbWfw7edyz7DQFSOo_YSLjCez90dflDCF6x8yTjEfy7EwQOH9Og"
+      }
+    ],
+    "mode": "server",
+    "omxp": 1,
+    "signatures": [
+      {
+        "kid": "k1",
+        "sig": "HzPbD-bTNPhXfzZCnDdXhxJy-jU6dUammGKeegAzQlwcCkVrf-zUDm1QzOdLf23dGGUJ1JkaeShVyi4U4TpqBA"
+      }
+    ],
+    "type": "user-keys"
+  },
+  "freshLogConfirmed": true,
+  "kind": "e2ee-continuity",
+  "pinned": {
+    "account": {
+      "alg": "Ed25519",
+      "pub": "fDPJRa9Pub0JpqqV174P7MQTbyczLF4DsUfe2XdUqzI"
+    },
+    "accountSig": "YYsUodu07zU_g4lyQduhLhfqUVF9XSYRacJ58HiVX23VTLV5GomQXx1w8p1s__l_9rypNe2dzMHbR_wMKADKCQ",
+    "address": "bob@b.test",
+    "backup": {
+      "hash": "sha256:54d00d867758cef816bc4685f58e327b949712b07ebd17c3485f3ffc9e9f5133",
+      "version": 1
+    },
+    "epoch": 1,
+    "expires": "2027-01-11T08:00:00Z",
+    "issued": "2026-12-12T08:00:00Z",
+    "keys": [
+      {
+        "alg": "X-Wing",
+        "kid": "x1",
+        "pub": "gZuShuUI17eLxVkOEEqanNExtvU5NCO9aMK-x9BaMaFgGkwGi6CKdtjFNGq9sRY7BIRjhiSpSFTOmcBYp4EVSbWhkFuJZfLHnnchmqylesA6afiNEIZH96KuMRofMkdPq4h9dtDPw-CuD_p97OU6V7nPg9XGa4eyjRgOaNFHddqS-YVbL5JWVJiMlwR2oHbINEaZ3lBBK2LCADA_tlBAE7OlksAY15qvsylOGZU8hPEB2kDEjyw9GlJ2PZaEbZjIdtqE2JqRIrLGo0Be5QUMqcKghogLrbST3oDGEVfH6iuuw7LJj0i75EEx1zU4SFyKpYZjZnMHZDKGcHPBFed2pnWoTzIbk1fNsjYHF6wWqYhnw4A6sLtkhWzFHsTMQaUbDbaR8kJ_llgJ_eNKkXatc5IXWga7qYahkHhpZsYW5uAT7uuDpHSY2IB5qmE4pLGqEKPCDfc22qBN8mh6HHORJ6t8S4lmGigZT2VEHZQ6_LYX50ATRnQbHrqpR-wO_4N9iHYP8GmmWdu8O2Wlz6gHGCiksneC3PUxWsAp0eSpBNkgOawsZ-edUEJTzRetVWysjegyn-kBVwY0P6eBclZzvcZ_ANBpfOYL15B0ieiYiWyfQ6VxkGmQQSmzK8ayV0uTBGO87muI-NN4L9iJOpNcpaFgTSJXC4gWTlFh3kaCRkNMEBw1HzooiHOkY5ojNRa3TkCS_Sg58mFTIUxz94x5upBZUCF2DFJLHuDIk4iE2rPM-BiPivJ3iqMZEXAV3tC3RLMr2Po_TNu-LYuXhpECuwrPvSIk3UujACeMnQGxzvM2E5YCQGodYVGVdYy3o7aMnRjCNDNjr9ZMYfsnVjge_3pHU3E8fhKDryuDgKo1r_sxkSbBL6Nw1ZUJQTa6tfVsSXsmJrVxygQ175iUflPHHTdXlrqYxzev_tU2XmaXphZTdbdpxtNYCQSJe8iSKyuja_ohBxOG3dwV5AYcfTVZt9avu9aectJ744KWlcxYaIp6H4xkJSpBSIsBLBQgkTVPE7yQyLXCuARj9oQrliYLwqtonFWFJVlTEasISTeFw-Bch-dvZjOOTnOJKZkwYKAp-LnDYgZZAVOHXVVk7wV-ffWUmfyJjWM5BbpomZUUjahctQyLB9Iu6WeFmcaxy6RGN3G9_-G5FtNpcPM_9_UtHaOPKVwssIClvrRaKoBy06eU_3FQwARefDJQitqWg3ZoJKlzsmxNpJaHkfgC3CAw9kBbo3tMb6lr0bZ0MXGVqCMfzHRONiZzFjlXP4SMIdtcEKNrAQiclJN3GORTlrCzqdd94yHIodlm1dsFlPJVLtFIk-B3WRaVh0sB6AmpQQdCeAcsoClJtMhBqXIzmLk3dmN4vAVvL9tn0tRVRUVpC5UVRaBFPmtNFUJROiUBldc0DmWQEISIn8RaU9x-TraAYewH7GS7DXgJFEJq8CVPj_aoFlFh2igTMfBlfCZDr5DOM5Bsd5ySnbewlbUyKWBPePQRRfqz9VdeHENbA-MVrSw7kUI4zrwfuJkZU9Mi8JPDpDqyfl92XswiOrjezQhLH61BvjOGzaFHCzxJbWfw7edyz7DQFSOo_YSLjCez90dflDCF6x8yTjEfy7EwQOH9Og"
+      }
+    ],
+    "mode": "device",
+    "omxp": 1,
+    "signatures": [
+      {
+        "kid": "k1",
+        "sig": "tKyeXOCsk2CXM8swbE6ffTt5fpkokPmwkkeLauxSfj8VncgJYK33QbU1MBT-Efi_1DswufzVGgJtEXt-HyDGDQ"
+      }
+    ],
+    "type": "user-keys"
+  },
+  "pinnedLogConfirmed": true,
+  "policy": "{\"omxp\":1,\"domain\":\"b.test\",\"endpoint\":\"https://mx.b.test/omxp/v1\",\"stage\":\"coexist\",\"maxAge\":604800,\"issued\":\"2026-12-01T00:00:00Z\",\"keys\":[{\"kid\":\"k1\",\"alg\":\"Ed25519\",\"pub\":\"98p5ByuhaiDJNi2SOrndiZ1xXFU2G-EDoGDgO0Iw9YY\",\"use\":[\"message\",\"hop\"]},{\"kid\":\"vrf1\",\"alg\":\"Ed25519\",\"pub\":\"rvDOu8RyStsHnTyMbOgb5jatf36BOuzxmY8njQKhZWw\",\"use\":[\"vrf\"]}],\"extensions\":[\"e2ee\"],\"signatures\":[{\"kid\":\"k1\",\"sig\":\"ovENMmRJLERvJWMLm2nP3sN7dQ_lQJS-ixZhod_TXgzhQjXUTTPqkTQoEQ49fLU-7zkR-mLsXUYGV6Kyjf3tDg\"}]}"
+}

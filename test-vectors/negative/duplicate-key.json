@@ -1,0 +1,6 @@
+{
+  "description": "Duplicate object key",
+  "expect": "duplicate-key",
+  "input": "{\"a\":1,\"a\":2}",
+  "kind": "ijson"
+}

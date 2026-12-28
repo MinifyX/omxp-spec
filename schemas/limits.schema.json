@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:limits-response",
+  "title": "OMXP preflight limits response (POST /limits)",
+  "type": "object",
+  "required": ["validUntil", "recipients"],
+  "properties": {
+    "validUntil": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+    "recipients": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["relationship"],
+        "properties": {
+          "relationship": { "enum": ["known", "unknown"] },
+          "maxMessageSize": { "type": "integer", "minimum": 0 },
+          "maxBlobSize": { "type": "integer", "minimum": 0 },
+          "maxBlobs": { "type": "integer", "minimum": 0 }
+        },
+        "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+  "additionalProperties": false
+}

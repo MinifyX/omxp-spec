@@ -1,0 +1,6 @@
+# Build context of demo/Dockerfile: only the sources.
+*
+!Cargo.toml
+!Cargo.lock
+!omxp/Cargo.toml
+!omxp/src

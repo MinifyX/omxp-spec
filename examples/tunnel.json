@@ -1,0 +1,1 @@
+{"omxpTunnel":1,"message":"sha256:2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae","signature":"s1=:BASE64:;kid=\"example.com#2026b\"","from":"alice@example.com","rcpt":["dave@example.org"],"class":"personal","created":"2026-12-12T09:00:00Z","by":"example.com#2026b","sig":"BASE64"}

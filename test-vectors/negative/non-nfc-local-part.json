@@ -1,0 +1,6 @@
+{
+  "description": "Local-part with o + COMBINING DIAERESIS (NFD) instead of U+00F6",
+  "expect": "invalid-address",
+  "input": "jörg@a.test",
+  "kind": "address"
+}

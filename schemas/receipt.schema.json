@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:receipt",
+  "title": "OMXP signed receipt",
+  "type": "object",
+  "required": ["message", "rcpt", "status", "at", "by", "sig"],
+  "properties": {
+    "message": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+    "rcpt": { "$ref": "urn:omxp:schema:common#/$defs/address" },
+    "status": { "enum": ["delivered", "rejected", "relayed", "displayed", "declined"] },
+    "reason": { "enum": ["unknown-recipient", "size", "policy", "blocked", "unsubscribed", "unauthorized", "loop", "e2ee"] },
+    "epoch": { "$ref": "urn:omxp:schema:common#/$defs/epoch" },
+    "duplicateOf": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+    "at": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+    "by": { "$ref": "urn:omxp:schema:common#/$defs/keyId" },
+    "sig": { "$ref": "urn:omxp:schema:common#/$defs/b64url" },
+    "altSigs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["by", "sig"],
+        "properties": { "by": { "$ref": "urn:omxp:schema:common#/$defs/keyId" }, "sig": { "$ref": "urn:omxp:schema:common#/$defs/b64url" } },
+        "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+        "additionalProperties": false
+      }
+    },
+    "evidence": { "enum": ["consignment", "relay-rejection", "relay-to-non-erds", "relay-to-non-erds-failure", "handover"] },
+    "tst": { "$ref": "urn:omxp:schema:common#/$defs/b64url" },
+    "ial": { "enum": ["low", "substantial", "high"] }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "rejected" } } }, "then": { "required": ["reason"] } },
+    { "if": { "required": ["duplicateOf"] }, "then": { "properties": { "status": { "const": "delivered" } }, "not": { "required": ["evidence"] } } },
+    { "if": { "properties": { "status": { "const": "declined" } } }, "then": { "not": { "anyOf": [{ "required": ["evidence"] }, { "required": ["reason"] }] } } }
+  ],
+  "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+  "additionalProperties": false
+}

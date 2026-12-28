@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:sealed",
+  "title": "OMXP sealed message, outer object (13-e2ee.md §5.2, §6.5). No extension fields: everything here is visible metadata.",
+  "type": "object",
+  "required": ["omxp", "sealed", "from", "date", "ct"],
+  "properties": {
+    "omxp": { "const": 1 },
+    "sealed": { "enum": ["hpke", "mls", "mls-welcome"] },
+    "from": { "$ref": "urn:omxp:schema:common#/$defs/address" },
+    "fromEpoch": { "$ref": "urn:omxp:schema:common#/$defs/epoch" },
+    "date": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+    "inner": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+    "aead": { "const": "AES-256-GCM" },
+    "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16}$" },
+    "ct": { "$ref": "urn:omxp:schema:common#/$defs/b64url" },
+    "commit": {
+      "type": "object",
+      "required": ["group", "epoch", "commit", "at", "by", "sig"],
+      "properties": {
+        "group": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+        "epoch": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "commit": { "$ref": "urn:omxp:schema:common#/$defs/hash" },
+        "at": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+        "by": { "$ref": "urn:omxp:schema:common#/$defs/keyId" },
+        "sig": { "$ref": "urn:omxp:schema:common#/$defs/b64url" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "sealed": { "const": "hpke" } } },
+      "then": { "required": ["inner", "aead", "nonce"], "not": { "required": ["commit"] } },
+      "else": { "not": { "anyOf": [{ "required": ["aead"] }, { "required": ["nonce"] }] } } },
+    { "if": { "properties": { "sealed": { "const": "mls" } } },
+      "then": { "oneOf": [{ "required": ["inner"] }, { "required": ["commit"] }] } },
+    { "if": { "properties": { "sealed": { "const": "mls-welcome" } } },
+      "then": { "not": { "anyOf": [{ "required": ["inner"] }, { "required": ["commit"] }] } } }
+  ],
+  "additionalProperties": false
+}

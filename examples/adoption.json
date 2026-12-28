@@ -1,0 +1,1 @@
+{"omxpAdoption":1,"domain":"example.com","period":"2026-11","stage":"prefer","volume":"10k-100k","inbound":{"omxp":61,"omxp-tunnelled":2,"smtp-authenticated":30,"smtp-unauthenticated":7},"outbound":{"omxp":64,"smtp-tunnelled":30,"smtp-plain":6},"correspondents":{"omxp":38,"smtp":62}}

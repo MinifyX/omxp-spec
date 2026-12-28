@@ -1,0 +1,1 @@
+{"message":"sha256:2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae","rcpt":"erin@legacy.test","status":"relayed","at":"2026-12-12T09:00:02Z","by":"bridge.example.net#rcpt1","sig":"BASE64URL","evidence":"relay-to-non-erds"}

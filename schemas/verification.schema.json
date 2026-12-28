@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:verification",
+  "title": "OMXP verification payload",
+  "type": "object",
+  "required": ["kind", "origin", "purpose", "expiresAt"],
+  "properties": {
+    "kind": { "enum": ["otp", "link"] },
+    "origin": { "$ref": "urn:omxp:schema:common#/$defs/domain" },
+    "code": { "type": "string", "pattern": "^[0-9A-Z-]{4,12}$" },
+    "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "purpose": { "enum": ["login", "signup", "confirm-email", "reset-password", "confirm-action", "other"] },
+    "expiresAt": { "type": "string", "format": "date-time", "pattern": "Z$" }
+  },
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "otp" } } }, "then": { "required": ["code"] } },
+    { "if": { "properties": { "kind": { "const": "link" } } }, "then": { "required": ["url"] } }
+  ],
+  "patternProperties": { "^[a-z0-9-]+:[A-Za-z0-9-]+$": {} },
+  "additionalProperties": false
+}

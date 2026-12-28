@@ -1,0 +1,6 @@
+{
+  "description": "33 x U+00E9: 33 code points but 66 UTF-8 octets",
+  "expect": "invalid-address",
+  "input": "ééééééééééééééééééééééééééééééééé@a.test",
+  "kind": "address"
+}

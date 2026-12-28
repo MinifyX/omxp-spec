@@ -1,0 +1,6 @@
+{
+  "description": "Domains are lowercase A-labels",
+  "expect": "invalid-address",
+  "input": "alice@A.test",
+  "kind": "address"
+}

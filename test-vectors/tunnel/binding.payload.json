@@ -1,0 +1,1 @@
+{"by":"a.test#k1","class":"personal","created":"2026-12-12T09:00:00Z","from":"alice@a.test","message":"sha256:aff93bf278dd98a46a5e3da68b740d916ca5e2b8361de291722b2b6b64d1042b","omxpTunnel":1,"rcpt":["bob@b.test"],"signature":"s1=:xu+tvnUSsXQQ1HjA2UTGYT3B/d/ibjDQkINI/2ud8O6RV1wkR6uMO/Vk4tVlXbkbKGlSYTs+8c+u3iKEa/XxCQ==:;kid=\"a.test#k1\""}

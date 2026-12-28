@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omxp:schema:user-keys",
+  "title": "OMXP user key record (13-e2ee.md §4.3); the key directory answer (§4.5) is $defs/directoryAnswer",
+  "type": "object",
+  "required": ["omxp", "type", "address", "epoch", "mode", "issued", "expires", "keys", "signatures"],
+  "properties": {
+    "omxp": { "const": 1 },
+    "type": { "const": "user-keys" },
+    "address": { "$ref": "urn:omxp:schema:common#/$defs/address" },
+    "epoch": { "$ref": "urn:omxp:schema:common#/$defs/epoch" },
+    "mode": { "enum": ["server", "device"] },
+    "issued": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+    "expires": { "$ref": "urn:omxp:schema:common#/$defs/timestamp" },
+    "keys": {
+      "type": "array", "minItems": 1, "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["kid", "alg", "pub"],
+        "properties": {
+          "kid": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+          "alg": { "const": "X-Wing" },
+          "pub": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1622}$" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "clients": {
+      "$comment": "13-e2ee.md §4.3, §6.2: the address's one MLS client (the server, or the devices' virtual client).",
+      "type": "array", "minItems": 1, "maxItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "alg", "pub"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$" },
+          "alg": { "const": "Ed25519" },
+          "pub": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "account": {
+      "type": "object",
+      "required": ["alg", "pub"],
+      "properties": {
+        "alg": { "const": "Ed25519" },
+        "pub": { "$ref": "urn:omxp:schema:common#/$defs/b64url" },
+        "endorsement": {
+          "type": "object",
+          "required": ["pub", "sig"],
+          "properties": {
+            "pub": { "$ref": "urn:omxp:schema:common#/$defs/b64url" },
+            "sig": { "$ref": "urn:omxp:schema:common#/$defs/b64url" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "backup": {
+      "$comment": "13-e2ee.md §4.3, §9.2: newest key backup that changed keys.",
+      "type": "object",
+      "required": ["version", "hash"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "hash": { "$ref": "urn:omxp:schema:common#/$defs/hash" }
+      },
+      "additionalProperties": false
+    },
+    "managers": {
+      "$comment": "13-e2ee.md §4.3, §6.6: clients that may change membership of a mailbox or list group.",
+      "type": "array", "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["address", "client", "pub"],
+        "properties": {
+          "address": { "$ref": "urn:omxp:schema:common#/$defs/address" },
+          "client": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$" },
+          "pub": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "accountSig": { "$ref": "urn:omxp:schema:common#/$defs/b64url" },
+    "signatures": {
+      "type": "array", "minItems": 1, "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["kid", "sig"],
+        "properties": {
+          "kid": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+          "sig": { "$ref": "urn:omxp:schema:common#/$defs/b64url" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "transparency": { "type": "array", "maxItems": 8, "items": { "$ref": "urn:omxp:schema:transparency#/$defs/entryProof" } }
+  },
+  "dependentRequired": { "account": ["accountSig"], "accountSig": ["account"] },
+  "allOf": [
+    { "if": { "properties": { "mode": { "const": "device" } } }, "then": { "required": ["account", "backup"] } },
+    {
+      "$comment": "13-e2ee.md §4.3, §6.6: a device-mode mailbox or list has no MLS client of its own; only its managers change membership.",
+      "if": { "required": ["managers"] },
+      "then": { "properties": { "mode": { "const": "device" } }, "not": { "required": ["clients"] } }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "directoryAnswer": {
+      "$comment": "13-e2ee.md §4.5: 200 answer of GET /omxp/v1/keys.",
+      "type": "object",
+      "required": ["record", "vrfKid", "vrf"],
+      "properties": {
+        "record": { "$ref": "urn:omxp:schema:user-keys" },
+        "vrfKid": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+        "vrf": { "$ref": "urn:omxp:schema:common#/$defs/b64url" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

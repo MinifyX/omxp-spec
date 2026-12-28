@@ -1,0 +1,19 @@
+{
+  "account": {
+    "address": "bob@b.test",
+    "pub": "fDPJRa9Pub0JpqqV174P7MQTbyczLF4DsUfe2XdUqzI",
+    "seedHex_TEST_ONLY": "72e00716728e7ffa9ed4e6f387c0839722a32223a9129112ce8f26982dbb9906"
+  },
+  "vrf": {
+    "keyId": "b.test#vrf1",
+    "pub": "rvDOu8RyStsHnTyMbOgb5jatf36BOuzxmY8njQKhZWw",
+    "seedHex_TEST_ONLY": "b20e50d883f21259859147a1caebf917190be44ea44f0dcb37001cc54074d0fb"
+  },
+  "warning": "TEST ONLY private keys. Never use them for real mail.",
+  "xwing": {
+    "address": "bob@b.test",
+    "kid": "x1",
+    "pub": "gZuShuUI17eLxVkOEEqanNExtvU5NCO9aMK-x9BaMaFgGkwGi6CKdtjFNGq9sRY7BIRjhiSpSFTOmcBYp4EVSbWhkFuJZfLHnnchmqylesA6afiNEIZH96KuMRofMkdPq4h9dtDPw-CuD_p97OU6V7nPg9XGa4eyjRgOaNFHddqS-YVbL5JWVJiMlwR2oHbINEaZ3lBBK2LCADA_tlBAE7OlksAY15qvsylOGZU8hPEB2kDEjyw9GlJ2PZaEbZjIdtqE2JqRIrLGo0Be5QUMqcKghogLrbST3oDGEVfH6iuuw7LJj0i75EEx1zU4SFyKpYZjZnMHZDKGcHPBFed2pnWoTzIbk1fNsjYHF6wWqYhnw4A6sLtkhWzFHsTMQaUbDbaR8kJ_llgJ_eNKkXatc5IXWga7qYahkHhpZsYW5uAT7uuDpHSY2IB5qmE4pLGqEKPCDfc22qBN8mh6HHORJ6t8S4lmGigZT2VEHZQ6_LYX50ATRnQbHrqpR-wO_4N9iHYP8GmmWdu8O2Wlz6gHGCiksneC3PUxWsAp0eSpBNkgOawsZ-edUEJTzRetVWysjegyn-kBVwY0P6eBclZzvcZ_ANBpfOYL15B0ieiYiWyfQ6VxkGmQQSmzK8ayV0uTBGO87muI-NN4L9iJOpNcpaFgTSJXC4gWTlFh3kaCRkNMEBw1HzooiHOkY5ojNRa3TkCS_Sg58mFTIUxz94x5upBZUCF2DFJLHuDIk4iE2rPM-BiPivJ3iqMZEXAV3tC3RLMr2Po_TNu-LYuXhpECuwrPvSIk3UujACeMnQGxzvM2E5YCQGodYVGVdYy3o7aMnRjCNDNjr9ZMYfsnVjge_3pHU3E8fhKDryuDgKo1r_sxkSbBL6Nw1ZUJQTa6tfVsSXsmJrVxygQ175iUflPHHTdXlrqYxzev_tU2XmaXphZTdbdpxtNYCQSJe8iSKyuja_ohBxOG3dwV5AYcfTVZt9avu9aectJ744KWlcxYaIp6H4xkJSpBSIsBLBQgkTVPE7yQyLXCuARj9oQrliYLwqtonFWFJVlTEasISTeFw-Bch-dvZjOOTnOJKZkwYKAp-LnDYgZZAVOHXVVk7wV-ffWUmfyJjWM5BbpomZUUjahctQyLB9Iu6WeFmcaxy6RGN3G9_-G5FtNpcPM_9_UtHaOPKVwssIClvrRaKoBy06eU_3FQwARefDJQitqWg3ZoJKlzsmxNpJaHkfgC3CAw9kBbo3tMb6lr0bZ0MXGVqCMfzHRONiZzFjlXP4SMIdtcEKNrAQiclJN3GORTlrCzqdd94yHIodlm1dsFlPJVLtFIk-B3WRaVh0sB6AmpQQdCeAcsoClJtMhBqXIzmLk3dmN4vAVvL9tn0tRVRUVpC5UVRaBFPmtNFUJROiUBldc0DmWQEISIn8RaU9x-TraAYewH7GS7DXgJFEJq8CVPj_aoFlFh2igTMfBlfCZDr5DOM5Bsd5ySnbewlbUyKWBPePQRRfqz9VdeHENbA-MVrSw7kUI4zrwfuJkZU9Mi8JPDpDqyfl92XswiOrjezQhLH61BvjOGzaFHCzxJbWfw7edyz7DQFSOo_YSLjCez90dflDCF6x8yTjEfy7EwQOH9Og",
+    "seedHex_TEST_ONLY": "c78212492c355cfce54d1de6ec7b9bc303f21412dec7c71cf1f08b5524c34f08"
+  }
+}
